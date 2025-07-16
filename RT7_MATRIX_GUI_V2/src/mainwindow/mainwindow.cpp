@@ -2,16 +2,7 @@
 #include "ui_mainwindow.h"
 #include <QPushButton>
 #include <QPainter>
-
-/*
- * 1) cделать производный от QListWidgetItem класс, хранящий данные изображения
- * 2) хранение и отображение иконки в QListWidget
- * 3) ввод ip / портов
- * 4) выбор типа матрицы
- * 5) интерполяция
- * 6) первоначальная компоновка
- * 7) QCustomPlot - для отрисовки диаграммы
- */
+#include "controlbuttonstate.h"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -19,8 +10,12 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
 
-    //ui->scrollArea->setWidget(ui->pushButton);
-    //ui->scrollArea->setWidget(ui->label);
+    /* Init user widgets */
+    this->statusLED = new StatusLED(ui->radioButton_status, ui->label_status);
+    this->statusLED->drawNoData();
+
+    this->controlButton = new ControlButton(this, ui->pushButton_control);
+    this->controlButton->transit(new ControlButtonConnect);
 
 
     for(int i = 0; i < 30; i++)
@@ -33,22 +28,34 @@ MainWindow::MainWindow(QWidget *parent) :
         icon.paint(new QPainter(), QRect());
         item->setIcon(icon);
         item->setWhatsThis("item " + QString::fromStdString(std::to_string(i)));
-        ui->listWidget->addItem(item);
+        ui->listWidget_frames->addItem(item);
     }
+
 }
 
 MainWindow::~MainWindow()
 {
+    delete statusLED;
     delete ui;
 }
 
-void MainWindow::on_listWidget_itemClicked(QListWidgetItem *item)
-{
-    ui->lineEdit->setText(item->text());
-}
 
 void MainWindow::on_pushButton_clicked()
 {
-    ui->listWidget->clear();
+    ui->listWidget_frames->clear();
     ui->lineEdit->clear();
+}
+
+void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
+{
+       ui->lineEdit->setText(item->text());
+}
+
+
+void MainWindow::on_pushButton_control_clicked()
+{
+    if(this->controlButton)
+    {
+        this->controlButton->clicked();
+    }
 }
