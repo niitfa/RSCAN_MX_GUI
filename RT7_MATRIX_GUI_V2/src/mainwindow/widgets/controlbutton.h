@@ -13,8 +13,13 @@ public:
                   ControlButtonState* state = nullptr);
     ~ControlButton();
 
+    /* State interface */
     void clicked();
     void draw();
+
+    /* Other */
+    void hide();
+    void show();
     void transit(ControlButtonState* state);
     QPushButton* getButton();
     MainWindow* getWindow();

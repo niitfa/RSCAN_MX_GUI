@@ -1,17 +1,47 @@
 #include "controlbuttonstate.h"
-#include <iostream>
+#include "mainwindow.h"
 
 void ControlButtonConnect::clicked()
 {
     QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
-    /* logic */
 
-    this->getContext()->transit(new ControlButtonStartCapture);
+    /* logic */
+    bool connected = true;
+    /* Connect condition */
+    if(connected)
+    {
+        /* Show launch button */
+        window->getLaunchButton()->transit(new ControlButtonStartCapture);
+        window->getLaunchButton()->show();
+
+        /* Draw "ready" LED state */
+        window->getStatusLED()->drawReady();
+
+        /* Always last executed string */
+        this->getContext()->transit(new ControlButtonDisconnect);
+    }
+    else
+    {
+
+    }
 }
 
 void ControlButtonConnect::draw()
 {
     QPushButton* button = this->getContext()->getButton();
-    button->setStyleSheet("* { background-color: rgb(200,200,200) }");
+    button->setText("");
+    button->setStyleSheet("* { background-color: rgb(220,220,220) }");
+
+    /* Icon */
+    float iconScaleFactor = 0.6;
+    QSize size = button->size();
+    size.setWidth(size.width() * iconScaleFactor);
+    size.setHeight(size.height() * iconScaleFactor);
+    button->setIcon(QIcon(":/img/button_icon_connect.png"));
+    button->setIconSize(size);
+
+    button->setCheckable(true);
+    button->setChecked(false);
+    button->setAutoExclusive(true);
 }

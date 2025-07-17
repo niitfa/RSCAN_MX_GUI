@@ -1,17 +1,32 @@
 #include "controlbuttonstate.h"
-#include <iostream>
+#include "mainwindow.h"
+#include <QPixmap>
 
 void ControlButtonStartCapture::clicked()
 {
     QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
+
     /* logic */
 
+    /* Draw "process" LED state */
+    window->getStatusLED()->drawProcess();
+
+    /* Always last string */
     this->getContext()->transit(new ControlButtonPauseCapture);
 }
 
 void ControlButtonStartCapture::draw()
 {
-     QPushButton* button = this->getContext()->getButton();
-     button->setStyleSheet("* { background-color: rgb(100,200,100) }");
+    QPushButton* button = this->getContext()->getButton();
+    button->setText("");
+    button->setStyleSheet("* { background-color: rgb(220,220,220) }");
+
+    /* Icon */
+    float iconScaleFactor = 0.50;
+    QSize size = button->size();
+    size.setWidth(size.width() * iconScaleFactor);
+    size.setHeight(size.height() * iconScaleFactor);
+    button->setIcon(QIcon(":/img/button_icon_start.png"));
+    button->setIconSize(size);
 }

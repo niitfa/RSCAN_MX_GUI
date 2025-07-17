@@ -1,5 +1,6 @@
 #include "controlbutton.h"
 #include "controlbuttonstate.h"
+#include <iostream>
 
 ControlButton::ControlButton(MainWindow* window, QPushButton* pushButton, ControlButtonState* state)
     : window { window }, pushButton { pushButton }
@@ -25,6 +26,22 @@ void ControlButton::draw()
     if(this->state)
     {
         this->state->draw();
+    }
+}
+
+void ControlButton::hide()
+{
+    if(this->pushButton)
+    {
+        this->pushButton->hide();
+    }
+}
+
+void ControlButton::show()
+{
+    if(this->pushButton)
+    {
+        this->pushButton->show();
     }
 }
 

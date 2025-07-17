@@ -24,6 +24,8 @@ DEFINES += QT_DEPRECATED_WARNINGS
 
 CONFIG += c++11
 
+RESOURCES += resources.qrc
+
 SOURCES += $$files("*.cpp", true)
 HEADERS += $$files("*.h", true)
 FORMS += $$files("*.ui", true)

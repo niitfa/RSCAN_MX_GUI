@@ -32,6 +32,13 @@ public:
     void draw() override;
 };
 
+class ControlButtonDisconnect : public ControlButtonState
+{
+public:
+    void clicked() override;
+    void draw() override;
+};
+
 class ControlButtonStartCapture : public ControlButtonState
 {
 public:
