@@ -2,6 +2,7 @@
 #define CONTROLBUTTON_H
 
 #include <QPushButton>
+#include <QSize>
 
 class MainWindow;
 class ControlButtonState;
@@ -23,10 +24,15 @@ public:
     void transit(ControlButtonState* state);
     QPushButton* getButton();
     MainWindow* getWindow();
+
+    void setSize(QSize);
+    QSize getSize();
 private:
     MainWindow* window = nullptr;
     QPushButton* pushButton = nullptr;
     ControlButtonState* state = nullptr;
+
+    QSize size;
 };
 
 #endif // CONTROLBUTTON_H

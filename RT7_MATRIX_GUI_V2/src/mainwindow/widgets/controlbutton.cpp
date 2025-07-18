@@ -45,6 +45,16 @@ void ControlButton::show()
     }
 }
 
+void ControlButton::setSize(QSize size)
+{
+    this->size = size;
+}
+
+QSize ControlButton::getSize()
+{
+    return this->size;
+}
+
 void ControlButton::transit(ControlButtonState* state)
 {
     if(this->state)

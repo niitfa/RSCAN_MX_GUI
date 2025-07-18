@@ -2,6 +2,8 @@
 #include "ui_mainwindow.h"
 #include <QPushButton>
 #include <QPainter>
+#include <QPalette>
+#include <QFont>
 #include "framewidget.h"
 #include "controlbuttonstate.h"
 
@@ -10,20 +12,40 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    setWindowTitle("RT7 СХОДД");
 
+    /* Setup clickable label */
+    QPalette palette;
+    palette.setColor(QPalette::WindowText, QColor(0, 100, 200));
+    ui->label_clickableSum->setPalette(palette);
+    QFont font = ui->label_clickableSum->font();
+    font.setUnderline(true);
+    ui->label_clickableSum->setFont(font);
+
+    int buttonSize = 30;
     /* Init user widgets */
     this->statusLED = new StatusLED(ui->radioButton_status, ui->label_status);
     this->statusLED->drawNoData();
 
     this->connectButton = new ControlButton(this, ui->pushButton_connect);
+    this->connectButton->setSize(QSize(buttonSize, buttonSize));
     this->connectButton->transit(new ControlButtonConnect);
 
     this->launchButton = new ControlButton(this, ui->pushButton_launch);
+    this->launchButton->setSize(QSize(buttonSize, buttonSize));
     this->launchButton->transit(new ControlButtonStartCapture);
     this->launchButton->hide();
 
+    this->settingsButton = new ControlButton(this, ui->pushButton_settings);
+    this->settingsButton->setSize(QSize(buttonSize, buttonSize));
+    this->settingsButton->transit(new ControlButtonSettings);
+
     this->frameList = new FrameList(ui->listWidget_frames);
 
+    /* set hide launch button without changing layout policy*/
+    QSizePolicy policy;
+    policy.setRetainSizeWhenHidden(true);
+    this->launchButton->getButton()->setSizePolicy(policy);
 }
 
 MainWindow::~MainWindow()
@@ -31,7 +53,9 @@ MainWindow::~MainWindow()
     delete statusLED;
     delete launchButton;
     delete connectButton;
+    delete settingsButton;
     delete frameList;
+    delete settingsWindow;
     delete ui;
 }
 
@@ -50,9 +74,33 @@ ControlButton* MainWindow::getLaunchButton()
     return this->launchButton;
 }
 
+SettingsWindow* MainWindow::getSettingsWindow()
+{
+    return this->settingsWindow;
+}
+
+void MainWindow::on_label_clickableSum_clicked()
+{
+    // bold text
+    QFont font = ui->label_clickableSum->font();
+    font.setWeight(QFont::Weight::Light);
+    ui->label_clickableSum->setFont(font);
+
+    // logic
+    // sum frames
+}
+
+void MainWindow::on_label_clickableSum_released()
+{
+    // unbold text
+    QFont font = ui->label_clickableSum->font();
+    font.setWeight(QFont::Weight::Normal);
+    ui->label_clickableSum->setFont(font);
+
+}
+
 void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
 {
-       ui->lineEdit->setText(item->text());
 }
 
 
@@ -80,4 +128,13 @@ void MainWindow::on_pushButton_clear_clicked()
 void MainWindow::on_pushButton_add_clicked()
 {
      this->frameList->addFrame(QPixmap(":/img/test_icon.png"));
+}
+
+void MainWindow::on_pushButton_settings_clicked()
+{
+    if(this->settingsButton)
+    {
+        this->settingsButton->clicked();
+    }
+
 }

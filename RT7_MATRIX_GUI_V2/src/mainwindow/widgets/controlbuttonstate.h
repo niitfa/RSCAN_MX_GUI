@@ -53,5 +53,12 @@ public:
     void draw() override;
 };
 
+class ControlButtonSettings : public ControlButtonState
+{
+public:
+    void clicked() override;
+    void draw() override;
+};
+
 
 #endif // CONTROLBUTTONSTATE_H

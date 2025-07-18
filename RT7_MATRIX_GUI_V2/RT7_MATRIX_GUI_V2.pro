@@ -24,16 +24,16 @@ DEFINES += QT_DEPRECATED_WARNINGS
 
 CONFIG += c++11
 
-RESOURCES += resources.qrc
-
+RESOURCES += icons.qrc
 SOURCES += $$files("*.cpp", true)
 HEADERS += $$files("*.h", true)
 FORMS += $$files("*.ui", true)
-
 INCLUDEPATH += \
         src \
         src/mainwindow \
-        src/mainwindow/widgets
+        src/mainwindow/widgets \
+        src/settingswindow \
+        src/settingswindow/widgets
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

@@ -8,7 +8,6 @@ FrameList::FrameList(QListWidget* listWidget) : listWidget { listWidget }
                    "background-color: rgb(230, 245, 245);"
                    "}");
     }
-
 }
 
 FrameList::~FrameList()

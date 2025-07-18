@@ -6,6 +6,7 @@
 #include <QTime>
 #include <QColor>
 #include <QPixmap>
+#include <QString>
 
 namespace Ui {
 class FrameWidget;
@@ -32,6 +33,9 @@ private:
 
     QColor numTextColor{0, 0, 0};
     QColor timeTextColor{100, 100, 100};
+
+private:
+    QString getTimeString();
 };
 
 #endif // FRAMEWIDGET_H
