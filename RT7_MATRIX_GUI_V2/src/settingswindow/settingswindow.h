@@ -23,9 +23,9 @@ private slots:
 
 private:
     Ui::SettingsWindow *ui;
-    NetworkSettings* networkWidget = new NetworkSettings(this);
-    DetectorType* detectorTypeWidget = new DetectorType(this);
-    SavingSettings* savingWidget = new SavingSettings(this);
+    NetworkSettings* networkWidget = nullptr;
+    DetectorType* detectorTypeWidget = nullptr;
+    SavingSettings* savingWidget = nullptr;
 
 private:
     void addCustomWidget(QWidget*);

@@ -9,10 +9,25 @@ SettingsWindow::SettingsWindow(QWidget *parent) :
     setWindowTitle("Настройки");
     setFixedSize(500, 650);
 
+    this->networkWidget = new NetworkSettings(this);
+    this->detectorTypeWidget = new DetectorType(this);
+    //this->savingWidget = new SavingSettings(this);
+
     /* add network widget */
-    this->addCustomWidget(this->networkWidget);
-    this->addCustomWidget(this->detectorTypeWidget);
-    this->addCustomWidget(this->savingWidget);
+    if(this->networkWidget)
+    {
+        this->addCustomWidget(this->networkWidget);
+    }
+
+    if(this->detectorTypeWidget)
+    {
+        this->addCustomWidget(this->detectorTypeWidget);
+    }
+
+    if(this->savingWidget)
+    {
+        this->addCustomWidget(this->savingWidget);
+    }
 }
 
 SettingsWindow::~SettingsWindow()

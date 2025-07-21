@@ -14,13 +14,18 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->setupUi(this);
     setWindowTitle("RT7 СХОДД");
 
-    /* Setup clickable label */
     QPalette palette;
+    QFont font;
+    /* Setup clickable label sum */
     palette.setColor(QPalette::WindowText, QColor(0, 100, 200));
     ui->label_clickableSum->setPalette(palette);
-    QFont font = ui->label_clickableSum->font();
+    font = ui->label_clickableSum->font();
     font.setUnderline(true);
     ui->label_clickableSum->setFont(font);
+
+    /* Setup clickable label save */
+    palette.setColor(QPalette::WindowText, QColor(0, 100, 200));
+    ui->label_clickableSave->setPalette(palette);
 
     int buttonSize = 30;
     /* Init user widgets */
@@ -99,8 +104,28 @@ void MainWindow::on_label_clickableSum_released()
 
 }
 
+void MainWindow::on_label_clickableSave_clicked()
+{
+    // bold text
+    QFont font = ui->label_clickableSave->font();
+    font.setWeight(QFont::Weight::Light);
+    ui->label_clickableSave->setFont(font);
+
+    // logic
+    // save frames
+}
+
+void MainWindow::on_label_clickableSave_released()
+{
+    // unbold text
+    QFont font = ui->label_clickableSave->font();
+    font.setWeight(QFont::Weight::Normal);
+    ui->label_clickableSave->setFont(font);
+}
+
 void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
 {
+    Q_UNUSED(item);
 }
 
 
