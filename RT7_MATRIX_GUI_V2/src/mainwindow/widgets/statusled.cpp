@@ -9,14 +9,13 @@ StatusLED::StatusLED(QRadioButton* radioButton, QLabel* label)
     this->contentProcess = { QColor(50, 230, 50), "В процессе" };
     this->contentError = { QColor(255, 100, 100), "Ошибка" };
 
-
     if(this->radioButton)
     {
         this->radioButton->setCheckable(false);
         this->radioButton->setEnabled(false);
         this->radioButton->setText("");
     }
-    drawNoData();
+    this->drawNoData();
 }
 
 

@@ -14,9 +14,18 @@ class DetectorType : public QWidget
 public:
     explicit DetectorType(QWidget *parent = nullptr);
     ~DetectorType();
+    void applySettings();
+    void show();
+
 
 private:
     Ui::DetectorType *ui;
+
+private:
+    void underlineTitle();
+    void addDetectorLabel(const QString&);
+    void addDetectorLabel(const QStringList&);
+    void showType();
 };
 
 #endif // DETECTORTYPE_H

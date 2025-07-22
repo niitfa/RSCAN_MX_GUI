@@ -4,7 +4,6 @@
 #include <QPixmap>
 #include <iostream>
 
-
 FrameWidget::FrameWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::FrameWidget)

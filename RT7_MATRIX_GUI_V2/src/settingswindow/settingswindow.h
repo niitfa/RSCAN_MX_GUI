@@ -17,9 +17,12 @@ class SettingsWindow : public QDialog
 public:
     explicit SettingsWindow(QWidget *parent = nullptr);
     ~SettingsWindow();
+    void show();
 
 private slots:
     void on_pushButton_exit_clicked();
+
+    void on_pushButton_apply_clicked();
 
 private:
     Ui::SettingsWindow *ui;
@@ -29,6 +32,7 @@ private:
 
 private:
     void addCustomWidget(QWidget*);
+    void printStatus(const QString&);
 };
 
 #endif // SETTINGSWINDOW_H

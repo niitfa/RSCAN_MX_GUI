@@ -35,7 +35,8 @@ INCLUDEPATH += \
         src/mainwindow/widgets \
         src/settingswindow \
         src/settingswindow/widgets \
-        src/settings/
+        src/settings \
+        src/detectors
 
 
 # Default rules for deployment.

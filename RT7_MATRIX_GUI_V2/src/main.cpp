@@ -15,15 +15,9 @@ void setup();
 int main(int argc, char *argv[])
 {
     setup();
-
-    QVariant setting = Settings::get(Settings::Key::IP, Settings::Section::General);
-    //QString str = setting.toString();
-    //std::cout << str.toStdString() << std::endl;
-
     QApplication a(argc, argv);
     MainWindow w;
     w.show();
-
     return a.exec();
 }
 

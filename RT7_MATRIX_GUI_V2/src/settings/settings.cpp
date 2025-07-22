@@ -43,6 +43,7 @@ void Settings::setDefaults(const QString &str){
             QString value = rxRecord.cap(5);
 
             int iKey = self.keys.keyToValue(key.toLocal8Bit().data());
+
             if(iKey != -1){
                 int iSection = self.sections.keyToValue(section.toLocal8Bit().data());
                 if(section.isEmpty() || iSection != -1){

@@ -1,5 +1,7 @@
 #include "settingswindow.h"
 #include "ui_settingswindow.h"
+#include "settings.h"
+#include <QMessageBox>
 
 SettingsWindow::SettingsWindow(QWidget *parent) :
     QDialog(parent),
@@ -38,16 +40,63 @@ SettingsWindow::~SettingsWindow()
     delete ui;
 }
 
+void SettingsWindow::show()
+{
+    this->QDialog::show();
+    if(this->networkWidget)
+    {
+        this->networkWidget->show();
+    }
+
+    if(this->detectorTypeWidget)
+    {
+        this->detectorTypeWidget->show();
+    }
+
+    if(this->savingWidget)
+    {
+        this->savingWidget->show();
+    }
+
+    this->printStatus(QString());
+}
+
 void SettingsWindow::addCustomWidget(QWidget* widget)
 {
-    QListWidgetItem* newItem = new QListWidgetItem();
-    newItem->setFlags(newItem->flags() & ~Qt::ItemIsEnabled);
-    newItem->setSizeHint(widget->sizeHint());
-    ui->listWidget_settings->addItem(newItem);
-    ui->listWidget_settings->setItemWidget(newItem, widget);
+    if(widget)
+    {
+        QListWidgetItem* newItem = new QListWidgetItem();
+        newItem->setFlags(newItem->flags() & ~Qt::ItemIsEnabled);
+        newItem->setSizeHint(widget->sizeHint());
+        ui->listWidget_settings->addItem(newItem);
+        ui->listWidget_settings->setItemWidget(newItem, widget);
+    }
+}
+
+void SettingsWindow::printStatus(const QString& status)
+{
+    ui->label_statusbar->setText(status);
 }
 
 void SettingsWindow::on_pushButton_exit_clicked()
 {
     this->close();
+}
+
+void SettingsWindow::on_pushButton_apply_clicked()
+{
+    if(this->networkWidget)
+    {
+        this->networkWidget->applySettings();
+    }
+    if(this->detectorTypeWidget)
+    {
+        this->detectorTypeWidget->applySettings();
+    }
+    /*if(this->savingWidget)
+    {
+        this->savingWidget->applySettings();
+    } */
+
+    this->printStatus(QString("Настройки сохранены."));
 }

@@ -33,7 +33,6 @@ void FrameList::addFrame(const QPixmap& pixmap)
 
 void FrameList::clearAll()
 {
-    // clear list
     if(this->listWidget)
     {
         this->listWidget->clear();

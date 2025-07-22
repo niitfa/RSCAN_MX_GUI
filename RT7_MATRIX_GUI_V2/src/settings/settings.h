@@ -47,14 +47,15 @@ class Settings{
     Q_ENUMS(Key)
 public:
     enum Section{
-        General
+        General,
+        Detector
     };
 
     enum Key{
         IP,
         InputPort,
         OutputPort,
-        DetectorType
+        Type
     };
 
     class ValueRef{
