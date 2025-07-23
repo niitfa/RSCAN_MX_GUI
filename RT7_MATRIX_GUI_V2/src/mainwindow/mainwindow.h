@@ -3,10 +3,12 @@
 
 #include <QMainWindow>
 #include <QListWidgetItem>
+#include <QTimer>
 #include "statusled.h"
 #include "controlbutton.h"
 #include "framelist.h"
 #include "settingswindow.h"
+#include "rdevice.h"
 
 /*
  * 5) интерполяция
@@ -43,13 +45,15 @@ public:
     ControlButton* getConnectButton();
     ControlButton* getLaunchButton();
     SettingsWindow* getSettingsWindow();
+    RDevice* getDevice();
     /* ------------ */
+    void setDevice(RDevice*);
 
 private slots:
     /* my slots */
+    void update();
     void on_label_clickableSum_clicked();
     void on_label_clickableSum_released();
-
     void on_label_clickableSave_clicked();
     void on_label_clickableSave_released();
 
@@ -62,14 +66,17 @@ private slots:
     void on_pushButton_settings_clicked();
 
 private:
+    QTimer* timer = new QTimer();
+
     Ui::MainWindow *ui;
     StatusLED* statusLED = nullptr;
     ControlButton* connectButton = nullptr;
     ControlButton* launchButton = nullptr;
     ControlButton* settingsButton = nullptr;
     FrameList* frameList = nullptr;
-
     SettingsWindow* settingsWindow = new SettingsWindow(this);
+
+    RDevice* rdevice = nullptr;
 };
 
 #endif // MAINWINDOW_H

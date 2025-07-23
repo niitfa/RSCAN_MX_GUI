@@ -1,13 +1,20 @@
 #include "controlbuttonstate.h"
 #include "mainwindow.h"
+#include "detectornames.h"
 #include <QSizePolicy>
 
 void ControlButtonDisconnect::clicked()
 {
-    QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
 
     /* logic */
+    if(window->getDevice())
+    {
+        window->getDevice()->disconnect();
+        window->getDevice()->hideWidget();
+    }
+    window->setDevice(DetectorNames::createFakeDevice());
+
 
     /* Hide launch button */
     QSizePolicy policy;

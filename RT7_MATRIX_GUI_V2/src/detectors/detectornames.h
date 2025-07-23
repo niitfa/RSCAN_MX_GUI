@@ -2,20 +2,23 @@
 #define DETECTORNAMES_H
 
 #include <QStringList>
+#include <QWidget>
+#include "rdevice.h"
 
 class DetectorNames
 {
 public:
     static QStringList list();
+    static RDevice* createDevice(const QString & name);
+    static RDevice* createSelectedDevice();
+    static RDevice* createFakeDevice();
 
-    /* names */
-    const QString MatrixV1_4x4 = "Матрица 4x4 (на фотодиодах)";
+    const QString RMATRIX_Emulator = "RSCAN MQA (эмулятор)";
     const QString RMIC = "RMIC";
-    /* add new name here */
 
 private:
     QStringList detList = {
-        MatrixV1_4x4,
+        RMATRIX_Emulator,
         RMIC
         /* add new name here */
     };

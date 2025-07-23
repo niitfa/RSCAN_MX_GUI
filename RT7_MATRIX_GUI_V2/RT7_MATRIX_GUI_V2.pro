@@ -5,6 +5,7 @@
 #-------------------------------------------------
 
 QT       += core gui
+QT       += printsupport
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -36,7 +37,10 @@ INCLUDEPATH += \
         src/settingswindow \
         src/settingswindow/widgets \
         src/settings \
-        src/detectors
+        src/detectors \
+        src/detectors/rmatrix_emulator \
+        src/detectors/rfake
+
 
 
 # Default rules for deployment.

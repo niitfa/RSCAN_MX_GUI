@@ -81,7 +81,7 @@
            </font>
           </property>
           <property name="text">
-           <string>Сохранить сессию</string>
+           <string>Сохранить снимки</string>
           </property>
          </widget>
         </item>
@@ -382,7 +382,7 @@
      <x>0</x>
      <y>0</y>
      <width>815</width>
-     <height>24</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>

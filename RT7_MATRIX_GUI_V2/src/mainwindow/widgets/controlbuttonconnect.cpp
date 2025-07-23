@@ -1,16 +1,19 @@
 #include "controlbuttonstate.h"
 #include "mainwindow.h"
+#include "detectornames.h"
 
 void ControlButtonConnect::clicked()
 {
-    QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
 
     /* logic */
-    bool connected = true;
+    window->setDevice(DetectorNames::createSelectedDevice());
+    window->getDevice()->connect();
+
     /* Connect condition */
-    if(connected)
+    if(window->getDevice()->checkConnected())
     {
+        window->getDevice()->showWidget();
         /* Show launch button */
         window->getLaunchButton()->transit(new ControlButtonStartCapture);
         window->getLaunchButton()->show();
@@ -23,7 +26,7 @@ void ControlButtonConnect::clicked()
     }
     else
     {
-
+        window->getStatusLED()->drawError();
     }
 }
 

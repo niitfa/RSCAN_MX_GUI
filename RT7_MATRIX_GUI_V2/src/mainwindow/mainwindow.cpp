@@ -16,6 +16,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     QPalette palette;
     QFont font;
+
     /* Setup clickable label sum */
     palette.setColor(QPalette::WindowText, QColor(0, 100, 200));
     ui->label_clickableSum->setPalette(palette);
@@ -47,20 +48,24 @@ MainWindow::MainWindow(QWidget *parent) :
 
     this->frameList = new FrameList(ui->listWidget_frames);
 
-    /* set hide launch button without changing layout policy*/
+    /* set hide launch button without changing layout policy */
     QSizePolicy policy;
     policy.setRetainSizeWhenHidden(true);
     this->launchButton->getButton()->setSizePolicy(policy);
+
+    QObject::connect(timer, SIGNAL(timeout()), this, SLOT(update()));
 }
 
 MainWindow::~MainWindow()
 {
+    delete timer;
     delete statusLED;
     delete launchButton;
     delete connectButton;
     delete settingsButton;
     delete frameList;
     delete settingsWindow;
+    delete rdevice;
     delete ui;
 }
 
@@ -82,6 +87,43 @@ ControlButton* MainWindow::getLaunchButton()
 SettingsWindow* MainWindow::getSettingsWindow()
 {
     return this->settingsWindow;
+}
+
+RDevice* MainWindow::getDevice()
+{
+    return this->rdevice;
+}
+
+void MainWindow::setDevice(RDevice* rd)
+{
+    if(this->timer)
+    {
+        this->timer->stop();
+    }
+
+    if(this->rdevice)
+    {
+        delete this->rdevice;
+    }
+    if(rd)
+    {
+        this->rdevice = rd;
+        this->rdevice->setParent(ui->widget_diagram);
+        if(this->timer)
+        {
+            timer->setSingleShot(false);
+            timer->setInterval(rdevice->getUpdatePeriod());
+            timer->start();
+        }
+    }
+}
+
+void MainWindow::update()
+{
+    if(this->rdevice)
+    {
+        this->rdevice->update();
+    }
 }
 
 void MainWindow::on_label_clickableSum_clicked()
@@ -161,5 +203,4 @@ void MainWindow::on_pushButton_settings_clicked()
     {
         this->settingsButton->clicked();
     }
-
 }
