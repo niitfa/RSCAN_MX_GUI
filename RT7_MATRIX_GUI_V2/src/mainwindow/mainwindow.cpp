@@ -12,6 +12,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ui->widget_diagram->hide();
     setWindowTitle("RT7 СХОДД");
 
     QPalette palette;
@@ -102,19 +103,17 @@ void MainWindow::setDevice(RDevice* rd)
     }
 
     if(this->rdevice)
-    {
+    {       
+        this->removeOldRWidget();
         delete this->rdevice;
     }
+
     if(rd)
     {
         this->rdevice = rd;
-        this->rdevice->setParent(ui->widget_diagram);
-        if(this->timer)
-        {
-            timer->setSingleShot(false);
-            timer->setInterval(rdevice->getUpdatePeriod());
-            timer->start();
-        }
+        //this->rdevice->setParent(ui->widget_diagram);
+        this->addNewRWidget();
+        this->restartTimer();
     }
 }
 
@@ -202,5 +201,33 @@ void MainWindow::on_pushButton_settings_clicked()
     if(this->settingsButton)
     {
         this->settingsButton->clicked();
+    }
+}
+
+
+// private
+void MainWindow::restartTimer()
+{
+    if(this->timer)
+    {
+        timer->setSingleShot(false);
+        timer->setInterval(rdevice->getUpdatePeriod());
+        timer->start();
+    }
+}
+
+void MainWindow::removeOldRWidget()
+{
+    if(this->rdevice->getWidget())
+    {
+        ui->horizontalLayoutDiagram->removeWidget(this->rdevice->getWidget());
+    }
+}
+
+void MainWindow::addNewRWidget()
+{
+    if(this->rdevice->getWidget())
+    {
+        ui->horizontalLayoutDiagram->addWidget(this->rdevice->getWidget());
     }
 }

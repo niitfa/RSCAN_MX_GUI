@@ -344,7 +344,7 @@
          </layout>
         </item>
         <item>
-         <layout class="QHBoxLayout" name="horizontalLayout">
+         <layout class="QHBoxLayout" name="horizontalLayoutDiagram">
           <item>
            <widget class="QWidget" name="widget_diagram" native="true">
             <property name="sizePolicy">

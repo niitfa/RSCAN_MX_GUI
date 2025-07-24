@@ -1,0 +1,27 @@
+#ifndef RWIDGET_H
+#define RWIDGET_H
+
+#include <QWidget>
+#include <QVector>
+
+namespace Ui {
+class RWidget;
+}
+
+class RWidget : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit RWidget(QWidget *parent = nullptr);
+    ~RWidget();
+
+    /* as pure virtual */
+    virtual void drawData(const QVector<QVector<int>> & data) = 0;
+    //virtual void
+
+private:
+    Ui::RWidget *ui;
+};
+
+#endif // RWIDGET_H

@@ -39,7 +39,8 @@ INCLUDEPATH += \
         src/settings \
         src/detectors \
         src/detectors/rmatrix_emulator \
-        src/detectors/rfake
+        src/detectors/rfake \
+        src/plot
 
 
 

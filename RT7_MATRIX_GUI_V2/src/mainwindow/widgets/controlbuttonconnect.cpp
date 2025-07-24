@@ -13,7 +13,6 @@ void ControlButtonConnect::clicked()
     /* Connect condition */
     if(window->getDevice()->checkConnected())
     {
-        window->getDevice()->showWidget();
         /* Show launch button */
         window->getLaunchButton()->transit(new ControlButtonStartCapture);
         window->getLaunchButton()->show();

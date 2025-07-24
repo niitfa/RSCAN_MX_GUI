@@ -1,6 +1,11 @@
 #include "rfake.h"
 
-RFAKE::RFAKE(QWidget* parent) : RDevice (parent)
+/*RFAKE::RFAKE(QWidget* parent) : RDevice (parent)
+{
+    setUpdatePeriod(1000);
+} */
+
+RFAKE::RFAKE() : RDevice ()
 {
     setUpdatePeriod(1000);
 }
@@ -9,13 +14,13 @@ RFAKE::~RFAKE()
 {
 }
 
-void RFAKE::showWidget()
+/*void RFAKE::showWidget()
 {
-}
+} */
 
-void RFAKE::hideWidget()
+/*void RFAKE::hideWidget()
 {
-}
+} */
 
 void RFAKE::update()
 {

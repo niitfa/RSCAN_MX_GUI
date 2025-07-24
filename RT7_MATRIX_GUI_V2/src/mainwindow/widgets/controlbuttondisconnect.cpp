@@ -11,10 +11,8 @@ void ControlButtonDisconnect::clicked()
     if(window->getDevice())
     {
         window->getDevice()->disconnect();
-        window->getDevice()->hideWidget();
     }
     window->setDevice(DetectorNames::createFakeDevice());
-
 
     /* Hide launch button */
     QSizePolicy policy;

@@ -9,6 +9,7 @@
 #include "framelist.h"
 #include "settingswindow.h"
 #include "rdevice.h"
+#include "rwidget.h"
 
 /*
  * 5) интерполяция
@@ -77,6 +78,11 @@ private:
     SettingsWindow* settingsWindow = new SettingsWindow(this);
 
     RDevice* rdevice = nullptr;
+
+private:
+    void restartTimer();
+    void removeOldRWidget();
+    void addNewRWidget();
 };
 
 #endif // MAINWINDOW_H
