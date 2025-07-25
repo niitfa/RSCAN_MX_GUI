@@ -1,6 +1,7 @@
 #ifndef RWIDGETMATRIX_H
 #define RWIDGETMATRIX_H
 
+#include <QSize>
 #include "rwidget.h"
 #include "qcustomplot.h"
 
@@ -13,20 +14,32 @@ class RWidgetMatrix : public RWidget
     Q_OBJECT
 
 public:
-    explicit RWidgetMatrix(QWidget *parent = nullptr);
+    explicit RWidgetMatrix(QWidget *parent = nullptr, QSize size = QSize(1, 1));
     ~RWidgetMatrix() override;
-    void setSize(int x, int y);
 
     /* virtual base functions */
     void drawData(const QVector<QVector<int>>& data) override;
-
 private:
+    QCPColorScale* colorScale = nullptr;
+    QCPColorMap* colorMap = nullptr;
+    QCPMarginGroup* marginGroup = nullptr;
+
     Ui::RWidgetMatrix *ui;
     int xsize = 1;
+    int x_min = 0;
+    int x_max = x_min + xsize;
+
     int ysize = 1;
+    int y_min = 0;
+    int y_max = y_min + ysize;
+
+    int nx = 2 * xsize - 1;
+    int ny = 2 * ysize - 1;
+private slots:
+    void showMouseoverCellValue(QMouseEvent *event);
 private:
     void initPlot();
-    void resizeEvent(QResizeEvent *) override;
+    void setSize(QSize);
 };
 
 #endif // RWIDGETMATRIX_H

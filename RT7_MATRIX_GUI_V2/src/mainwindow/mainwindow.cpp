@@ -13,7 +13,7 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
     ui->widget_diagram->hide();
-    setWindowTitle("RT7 СХОДД");
+    setWindowTitle("RSCAN");
 
     QPalette palette;
     QFont font;

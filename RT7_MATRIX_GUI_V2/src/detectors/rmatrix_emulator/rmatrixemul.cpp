@@ -13,13 +13,10 @@
 
 RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
-    RWidgetMatrix* widget = new RWidgetMatrix(nullptr);
-    int size = 41;
-    widget->setSize(size, size);
-    this->RDevice::setWidget(widget);
-
+    this->displayWidget();
     setUpdatePeriod(10);
     this->time->restart();
+    this->initData();
 }
 
 RMATRIXEmul::~RMATRIXEmul()
@@ -52,11 +49,9 @@ void RMATRIXEmul::update()
         (this->updateDataPeriod_msec) period */
         this->time->restart();
 
-        //std::cout << "RMATRIXEmul::update " << this->cnt++ << std::endl;
-
         // метод receiver->getData() у ресивера пакетов
-        // метод widget->drawData(const QVector<QVector<int>> & data) у кастомного виджета
-        // нужна иерархия кастомных виджетов RWidget : public QWidget
+        this->updateData();
+        this->RDevice::getWidget()->drawData(this->vecData);
     }
 }
 
@@ -74,4 +69,46 @@ bool RMATRIXEmul::checkConnected()
 {
     QThread::msleep(500);
     return this->connected;
+}
+
+void RMATRIXEmul::displayWidget()
+{
+    RWidgetMatrix* widget = new RWidgetMatrix(
+                nullptr,
+                QSize(this->matrixSize, this->matrixSize));
+    this->RDevice::setWidget(widget);
+}
+
+void RMATRIXEmul::initData()
+{
+    for(int i = 0; i < this->matrixSize;  i++)
+    {
+        QVector<int> vec;
+        for(int j = 0; j < this->matrixSize; j++)
+        {
+           vec.push_back(0);
+        }
+        this->vecData.push_back(vec);
+    }
+}
+
+void RMATRIXEmul::updateData()
+{
+    this->t += this->dt;
+    for(int i = 0; i < this->matrixSize;  i++)
+    {
+        for(int j = 0; j < this->matrixSize; j++)
+        {
+            double f = 0.3;
+            double x = static_cast<double>(i)
+                    - static_cast<double>(this->matrixSize) / 2;
+            double y =  static_cast<double>(j)
+                    - static_cast<double>(this->matrixSize) / 2;
+
+            double r = 3 * qSqrt(x*x + y*y) + 1e-2;
+            double z = 2*x*((qCos((r + 2) * f - this->t))/r - qSin(((r + 2) * f - this->t))/r);
+            int val = z * 1000000;
+            this->vecData[i][j] = val;
+        }
+    }
 }
