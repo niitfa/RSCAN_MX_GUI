@@ -3,18 +3,10 @@
 #include <QObject>
 #include <iostream>
 
-/*RMATRIXEmul::RMATRIXEmul(QWidget* parent) : RDevice(parent)
-{
-    this->RDevice::setWidget(new RWidgetMatrix(nullptr));
-
-    setUpdatePeriod(10);
-    this->time->restart();
-} */
-
 RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
     this->displayWidget();
-    setUpdatePeriod(10);
+    this->setUpdatePeriod(10);
     this->time->restart();
     this->initData();
 }
@@ -24,34 +16,18 @@ RMATRIXEmul::~RMATRIXEmul()
     delete time;
 }
 
-/*void RMATRIXEmul::showWidget()
-{
-    RWidget* rwid = this->RDevice::getWidget();
-    if(rwid)
-    {
-        //rwid->setGeometry( getParent()->geometry() );
-        rwid->show();
-        QVector<QVector<int>> plug;
-        rwid->drawData(plug);
-    }
-} */
-
-/* void RMATRIXEmul::hideWidget()
-{
-    this->RDevice::getWidget()->hide();
-} */
-
 void RMATRIXEmul::update()
 {
     if(this->time->elapsed() > this->updateDataPeriod_msec)
     {
-        /* emulate receiving data with 50 ms
-        (this->updateDataPeriod_msec) period */
+        /* emulate receiving data with 50 ms period */
         this->time->restart();
 
         // метод receiver->getData() у ресивера пакетов
         this->updateData();
         this->RDevice::getWidget()->drawData(this->vecData);
+
+        this->saveCapture();
     }
 }
 
@@ -74,8 +50,8 @@ bool RMATRIXEmul::checkConnected()
 void RMATRIXEmul::displayWidget()
 {
     RWidgetMatrix* widget = new RWidgetMatrix(
-                nullptr,
-                QSize(this->matrixSize, this->matrixSize));
+                nullptr, QSize(this->matrixSize, this->matrixSize)
+                );
     this->RDevice::setWidget(widget);
 }
 
@@ -94,6 +70,7 @@ void RMATRIXEmul::initData()
 
 void RMATRIXEmul::updateData()
 {
+    /* emulated data */
     this->t += this->dt;
     for(int i = 0; i < this->matrixSize;  i++)
     {
@@ -110,5 +87,21 @@ void RMATRIXEmul::updateData()
             int val = z * 1000000;
             this->vecData[i][j] = val;
         }
+    }
+}
+
+void RMATRIXEmul::saveCapture()
+{
+    if(this->captureEnabled())
+    {
+        FrameList* frameList = this->getExternalFrameList();
+        //std::cout << "Capture started.\n";
+        // достать pixmap, превратить его в иконку, добавить виджет
+        if(frameList)
+        {
+            frameList->addFrame(getWidget()->getPixmap());
+        }
+        // сохранить данные фрейма с индексом
+
     }
 }

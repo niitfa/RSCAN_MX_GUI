@@ -47,6 +47,7 @@ public:
     ControlButton* getLaunchButton();
     SettingsWindow* getSettingsWindow();
     RDevice* getDevice();
+    FrameList* getFrameList();
     /* ------------ */
     void setDevice(RDevice*);
 

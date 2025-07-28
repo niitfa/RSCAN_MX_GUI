@@ -6,12 +6,9 @@
 class RFAKE : public RDevice
 {
 public:
-    //RFAKE(QWidget* parent = nullptr);
     RFAKE();
     ~RFAKE() override;
 
-    //void showWidget() override;
-    //void hideWidget() override;
     void update() override;
     void connect() override;
     void disconnect() override;

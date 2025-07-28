@@ -8,6 +8,7 @@ void ControlButtonStartCapture::clicked()
     MainWindow* window = this->getContext()->getWindow();
 
     /* logic */
+    window->getDevice()->startCapture();
 
     /* Draw "process" LED state */
     window->getStatusLED()->drawProcess();

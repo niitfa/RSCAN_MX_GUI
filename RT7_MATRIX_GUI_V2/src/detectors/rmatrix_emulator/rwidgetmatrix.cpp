@@ -51,6 +51,14 @@ void RWidgetMatrix::drawData(const QVector<QVector<int>>& data)
     ui->plot->replot();
 }
 
+QPixmap RWidgetMatrix::getPixmap()
+{
+    if(this->colorScale) { this->colorScale->setVisible(false); }
+    QPixmap pixmap = ui->plot->toPixmap(); // save diagram w/o color scale column
+    if(this->colorScale) { this->colorScale->setVisible(true); }
+    return pixmap;
+}
+
 void RWidgetMatrix::showMouseoverCellValue(QMouseEvent *event)
 {
     int x = ui->plot->xAxis->pixelToCoord(event->pos().x());
@@ -60,7 +68,6 @@ void RWidgetMatrix::showMouseoverCellValue(QMouseEvent *event)
         int x_cell, y_cell;
         this->colorMap->data()->coordToCell(x, y, &x_cell, &y_cell);
         int val = this->colorMap->data()->cell(x_cell, y_cell);
-        if(x >= this->x_min && x <= this->x_max && y >= this->y_min && y <= this->y_max)
         setToolTip(QString("(%1, %2)\n%3").arg(x).arg(y).arg(val));
     }
 }
@@ -71,7 +78,6 @@ void RWidgetMatrix::initPlot()
 
     // поменять цвет фона (опционально)
     // даблклик по шкале - сброс в дефолный рендж
-
     // диапазон шкалы от 0 до 100 по дефолту, кнопка автовыбора ренджа
     connect(ui->plot, SIGNAL(mouseMove(QMouseEvent*)), this , SLOT(showMouseoverCellValue(QMouseEvent*)));
 
@@ -82,6 +88,8 @@ void RWidgetMatrix::initPlot()
     ui->plot->axisRect()->setupFullAxesBox(true);
     ui->plot->xAxis->setLabel("x");
     ui->plot->yAxis->setLabel("y");
+
+    // background (???)
 
     // set up the QCPColorMap
     this->colorMap = new QCPColorMap(ui->plot->xAxis, ui->plot->yAxis);

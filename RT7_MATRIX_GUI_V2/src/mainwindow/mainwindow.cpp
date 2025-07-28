@@ -95,6 +95,11 @@ RDevice* MainWindow::getDevice()
     return this->rdevice;
 }
 
+FrameList* MainWindow::getFrameList()
+{
+    return this->frameList;
+}
+
 void MainWindow::setDevice(RDevice* rd)
 {
     if(this->timer)
@@ -111,7 +116,7 @@ void MainWindow::setDevice(RDevice* rd)
     if(rd)
     {
         this->rdevice = rd;
-        //this->rdevice->setParent(ui->widget_diagram);
+        this->rdevice->setExternalFrameList(this->frameList);
         this->addNewRWidget();
         this->restartTimer();
     }

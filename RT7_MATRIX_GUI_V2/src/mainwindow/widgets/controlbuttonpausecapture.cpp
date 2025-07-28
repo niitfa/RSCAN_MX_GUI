@@ -7,6 +7,7 @@ void ControlButtonPauseCapture::clicked()
     MainWindow* window = this->getContext()->getWindow();
 
     /* logic */
+    window->getDevice()->stopCapture();
 
     /* Draw "ready" LED state */
     window->getStatusLED()->drawReady();

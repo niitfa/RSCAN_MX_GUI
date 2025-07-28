@@ -1,10 +1,5 @@
 #include "rdevice.h"
 
-/* RDevice::RDevice(QWidget* parent)
-{
-    this->setParent(parent);
-} */
-
 RDevice::RDevice()
 {}
 
@@ -23,19 +18,29 @@ int RDevice::getUpdatePeriod()
     return this->updatePeriod;
 }
 
-/* void RDevice::setParent(QWidget* parent)
-{
-    this->parent = parent;
-}
-
-QWidget* RDevice::getParent()
-{
-    return this->parent;
-} */
-
 RWidget* RDevice::getWidget()
 {
     return this->rwidget;
+}
+
+void RDevice::setExternalFrameList(FrameList* frameList)
+{
+    this->frameList = frameList;
+}
+
+void RDevice::startCapture()
+{
+    this->isCaptureEnabled = true;
+}
+
+void RDevice::stopCapture()
+{
+    this->isCaptureEnabled = false;
+}
+
+FrameList* RDevice::getExternalFrameList()
+{
+    return this->frameList;
 }
 
 void RDevice::setWidget(RWidget* rwidget)
@@ -45,4 +50,9 @@ void RDevice::setWidget(RWidget* rwidget)
         delete this->rwidget;
     }
     this->rwidget = rwidget;
+}
+
+bool RDevice::captureEnabled()
+{
+    return this->isCaptureEnabled;
 }

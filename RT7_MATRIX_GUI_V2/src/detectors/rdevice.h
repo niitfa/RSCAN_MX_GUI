@@ -2,6 +2,8 @@
 #define RDEVICE_H
 
 #include <QWidget>
+#include <QListWidget>
+#include "framelist.h"
 #include "rwidget.h"
 
 /* abstract base for all detector types */
@@ -9,30 +11,29 @@
 class RDevice
 {
 public:
-    //RDevice(QWidget* parent = nullptr);
     RDevice();
     virtual ~RDevice();
 
     /* interface */
-    //virtual void showWidget() = 0;
-   // virtual void hideWidget() = 0;
     virtual void update() = 0;
     virtual void connect() = 0;
     virtual void disconnect() = 0;
     virtual bool checkConnected() = 0;
-    /* сохранить фрейм */
-    // QPixmap getFrameImage() = 0;
 
-    virtual void setUpdatePeriod(int period_ms);
-    virtual int getUpdatePeriod();
-    //void setParent(QWidget*);
-    //QWidget* getParent();
+    void setUpdatePeriod(int period_ms);
+    int getUpdatePeriod();
     RWidget* getWidget();
+    void setExternalFrameList(FrameList*);
+    void startCapture();
+    void stopCapture();
 protected:
+    FrameList* getExternalFrameList();
     void setWidget(RWidget*);
+    bool captureEnabled();
 private:
+    bool isCaptureEnabled = false;
+    FrameList* frameList = nullptr;
     RWidget* rwidget = nullptr;
-    //QWidget* parent = nullptr;
     int updatePeriod = 100;
 };
 

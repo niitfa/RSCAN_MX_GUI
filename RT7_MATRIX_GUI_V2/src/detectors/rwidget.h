@@ -2,7 +2,7 @@
 #define RWIDGET_H
 
 #include <QWidget>
-#include <QVector>
+#include <QPixmap>
 
 namespace Ui {
 class RWidget;
@@ -18,6 +18,7 @@ public:
 
     /* as pure virtual */
     virtual void drawData(const QVector<QVector<int>> & data) = 0;
+    virtual QPixmap getPixmap() = 0;
     //virtual void
 
 private:

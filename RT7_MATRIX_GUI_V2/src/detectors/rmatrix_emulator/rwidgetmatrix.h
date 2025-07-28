@@ -5,6 +5,8 @@
 #include "rwidget.h"
 #include "qcustomplot.h"
 
+// 1) change backgroung color
+
 namespace Ui {
 class RWidgetMatrix;
 }
@@ -19,6 +21,7 @@ public:
 
     /* virtual base functions */
     void drawData(const QVector<QVector<int>>& data) override;
+    QPixmap getPixmap() override;
 private:
     QCPColorScale* colorScale = nullptr;
     QCPColorMap* colorMap = nullptr;
