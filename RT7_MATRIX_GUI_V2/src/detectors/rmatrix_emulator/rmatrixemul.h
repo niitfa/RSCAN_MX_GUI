@@ -7,9 +7,9 @@
 
 /*
  * to do:
- * 1) как лучше вытащить QPixmap из снимка (и данные)
  * 2) нормировка цветовой шкалы и поступающих данных
- * 3) список - 1 снимок "Трансляция" с обновляющейся иконкой
+ * 4) отображение снимка/трансляции на главном виджете при клике
+ * 5) сложение снимков
  */
 
 class RMATRIXEmul : public RDevice
@@ -22,11 +22,14 @@ public:
     void connect() override;
     void disconnect() override;
     bool checkConnected() override;
+
+
+    void setExternalFrameList(FrameList*) override;
 private:
     bool connected = false;
     // tcp connecton handler (in real device)
     int cnt = 0;
-    QTime* time = new QTime();
+    QTime* stopwatch = new QTime();
     const int updateDataPeriod_msec = 50;
     const int matrixSize = 41;
 

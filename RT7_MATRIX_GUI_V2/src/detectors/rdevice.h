@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QListWidget>
+#include <QTimer>
 #include "framelist.h"
 #include "rwidget.h"
 
@@ -15,19 +16,22 @@ public:
     virtual ~RDevice();
 
     /* interface */
-    virtual void update() = 0;
     virtual void connect() = 0;
     virtual void disconnect() = 0;
     virtual bool checkConnected() = 0;
+    virtual void update() = 0;
 
+    /* other */
+public:
     void setUpdatePeriod(int period_ms);
     int getUpdatePeriod();
     RWidget* getWidget();
-    void setExternalFrameList(FrameList*);
+    virtual void setExternalFrameList(FrameList*);
+    FrameList* getExternalFrameList();
     void startCapture();
     void stopCapture();
+
 protected:
-    FrameList* getExternalFrameList();
     void setWidget(RWidget*);
     bool captureEnabled();
 private:

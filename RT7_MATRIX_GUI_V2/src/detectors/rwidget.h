@@ -14,12 +14,11 @@ class RWidget : public QWidget
 
 public:
     explicit RWidget(QWidget *parent = nullptr);
-    ~RWidget();
+    ~RWidget() override;
 
     /* as pure virtual */
     virtual void drawData(const QVector<QVector<int>> & data) = 0;
     virtual QPixmap getPixmap() = 0;
-    //virtual void
 
 private:
     Ui::RWidget *ui;

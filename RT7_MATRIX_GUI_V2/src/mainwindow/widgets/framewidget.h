@@ -22,7 +22,7 @@ public:
 
     void setPixmap(const QPixmap& pixmap);
     void setTime(const QTime& time);
-    void setNumber(const int& num);
+    void setTitle (const QString& title);
 
 private:
     Ui::FrameWidget *ui;

@@ -7,27 +7,29 @@ RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
     this->displayWidget();
     this->setUpdatePeriod(10);
-    this->time->restart();
+    this->stopwatch->restart();
     this->initData();
 }
 
 RMATRIXEmul::~RMATRIXEmul()
 {
-    delete time;
+    delete stopwatch;
 }
 
 void RMATRIXEmul::update()
 {
-    if(this->time->elapsed() > this->updateDataPeriod_msec)
+    if(this->stopwatch->elapsed() > this->updateDataPeriod_msec)
     {
         /* emulate receiving data with 50 ms period */
-        this->time->restart();
+        this->stopwatch->restart();
 
         // метод receiver->getData() у ресивера пакетов
         this->updateData();
         this->RDevice::getWidget()->drawData(this->vecData);
-
         this->saveCapture();
+        this->getExternalFrameList()->changeStreamFrame(
+                    this->RDevice::getWidget()->getPixmap()
+                    );
     }
 }
 
@@ -45,6 +47,15 @@ bool RMATRIXEmul::checkConnected()
 {
     QThread::msleep(500);
     return this->connected;
+}
+
+void RMATRIXEmul::setExternalFrameList(FrameList * frameList)
+{
+    this->RDevice::setExternalFrameList(frameList);
+    if(frameList)
+    {
+        frameList->enableStream(true);
+    }
 }
 
 void RMATRIXEmul::displayWidget()
@@ -95,8 +106,6 @@ void RMATRIXEmul::saveCapture()
     if(this->captureEnabled())
     {
         FrameList* frameList = this->getExternalFrameList();
-        //std::cout << "Capture started.\n";
-        // достать pixmap, превратить его в иконку, добавить виджет
         if(frameList)
         {
             frameList->addFrame(getWidget()->getPixmap());

@@ -10,6 +10,9 @@ void ControlButtonDisconnect::clicked()
     /* logic */
     if(window->getDevice())
     {
+        // clear
+        window->getDevice()->getExternalFrameList()->enableStream(false); // to clear stream widget
+        window->getDevice()->getExternalFrameList()->clearAll();
         window->getDevice()->disconnect();
     }
     window->setDevice(DetectorNames::createFakeDevice());

@@ -9,6 +9,7 @@ RWidgetMatrix::RWidgetMatrix(QWidget *parent, QSize size) :
     ui(new Ui::RWidgetMatrix)
 {
     ui->setupUi(this);
+
     this->setSize(size);
     this->initPlot();
 }
@@ -53,10 +54,10 @@ void RWidgetMatrix::drawData(const QVector<QVector<int>>& data)
 
 QPixmap RWidgetMatrix::getPixmap()
 {
-    if(this->colorScale) { this->colorScale->setVisible(false); }
-    QPixmap pixmap = ui->plot->toPixmap(); // save diagram w/o color scale column
-    if(this->colorScale) { this->colorScale->setVisible(true); }
-    return pixmap;
+    QPoint topLeft = ui->plot->axisRect()->topLeft();
+    QSize size = ui->plot->axisRect()->size();
+    QRect selection = QRect(topLeft, size);
+    return ui->plot->toPixmap().copy(selection);
 }
 
 void RWidgetMatrix::showMouseoverCellValue(QMouseEvent *event)

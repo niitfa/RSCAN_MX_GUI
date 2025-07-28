@@ -44,13 +44,12 @@ void FrameWidget::setTime(const QTime& time)
     }
 }
 
-void FrameWidget::setNumber(const int& num)
+void FrameWidget::setTitle(const QString &title)
 {
-    this->num = num;
     QPalette palette;
     palette.setColor(QPalette::Text, this->numTextColor);
     ui->label_frameNum->setPalette(palette);
-    ui->label_frameNum->setText("Снимок №" + QString::number(this->num));
+    ui->label_frameNum->setText(title);
 }
 
 QString FrameWidget::getTimeString()
