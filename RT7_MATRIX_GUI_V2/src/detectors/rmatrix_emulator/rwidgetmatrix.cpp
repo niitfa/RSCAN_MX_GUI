@@ -30,7 +30,11 @@ void RWidgetMatrix::drawData(const QVector<QVector<int>>& data)
         y_max = qMin(data[0].size(), this->ysize);
     }
 
-    colorMap->data()->setCell(0, 0, data[0][0]); // bot left
+    if(x_max > 0 && y_max > 0)
+    {
+        colorMap->data()->setCell(0, 0, data[0][0]); // bot left
+    }
+
     for(int ix = 0; ix < x_max - 1; ix++)
     {
         colorMap->data()->setCell(2*ix + 1, 0, data[ix][0] / 2 + data[ix + 1][0] / 2); // bot mid
@@ -58,6 +62,11 @@ QPixmap RWidgetMatrix::getPixmap()
     QSize size = ui->plot->axisRect()->size();
     QRect selection = QRect(topLeft, size);
     return ui->plot->toPixmap().copy(selection);
+}
+
+void RWidgetMatrix::setDiagramTitle(const QString &title)
+{
+    ui->label_frame->setText(title);
 }
 
 void RWidgetMatrix::showMouseoverCellValue(QMouseEvent *event)

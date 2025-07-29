@@ -9,6 +9,7 @@ void ControlButtonStartCapture::clicked()
 
     /* logic */
     window->getDevice()->getExternalFrameList()->clearAll();
+    window->getDevice()->drawFrame(0);
     window->getDevice()->startCapture();
 
     /* Draw "process" LED state */

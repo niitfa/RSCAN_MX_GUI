@@ -22,7 +22,7 @@ public:
     void connect() override;
     void disconnect() override;
     bool checkConnected() override;
-
+    void drawFrame(int index) override;
 
     void setExternalFrameList(FrameList*) override;
 private:
@@ -36,6 +36,8 @@ private:
     double t = 0;
     double dt = 0.2;
     QVector<QVector<int>> vecData;
+
+    bool streamEnabled = true;
 private:
     void displayWidget();
     void initData();

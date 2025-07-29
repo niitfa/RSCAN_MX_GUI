@@ -13,20 +13,29 @@ public:
     FrameList(QListWidget* listWidget);
     ~FrameList();
 
-    void addFrame(const QPixmap& pixmap);
+    void addFrame(const QPixmap& pixmap, const QVector<QVector<int>>& data = QVector<QVector<int>>());
+    void addSum();
     void clearAll();
     void changeStreamFrame(const QPixmap& newPixmap, const QString& newName = "");
     void enableStream(bool enabled = true);
+    FrameWidget* getFrame(int index);
+    bool checkStreamable(FrameWidget*);
+
 
 private:
     FrameWidget* liveFrame = new FrameWidget();
+    FrameWidget* sumFrame = nullptr;
+
     QListWidget* listWidget = nullptr;
     QVector<FrameWidget*> vecFrames;
     QVector<QListWidgetItem*> vecItems;
     bool withStream = false;
 private:
-    void addNamedFrame(const QPixmap& pixmap, const QString& name);
+    void addNamedFrame(const QPixmap& pixmap,
+                       const QString& name,
+                       const QVector<QVector<int>>& data = QVector<QVector<int>>());
     void addStreamWidget();
+    void getDataSum(QVector<QVector<int>>& data);
 };
 
 #endif // FRAMELIST_H

@@ -46,10 +46,26 @@ void FrameWidget::setTime(const QTime& time)
 
 void FrameWidget::setTitle(const QString &title)
 {
+    this->title = title;
     QPalette palette;
     palette.setColor(QPalette::Text, this->numTextColor);
     ui->label_frameNum->setPalette(palette);
     ui->label_frameNum->setText(title);
+}
+
+void FrameWidget::setData(const QVector<QVector<int> > &data)
+{
+    this->data = QVector<QVector<int>>(data);
+}
+
+const QVector<QVector<int> > &FrameWidget::getData() const
+{
+    return this->data;
+}
+
+QString FrameWidget::getTitle()
+{
+    return this->title;
 }
 
 QString FrameWidget::getTimeString()

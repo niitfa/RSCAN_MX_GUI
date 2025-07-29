@@ -22,6 +22,9 @@ public:
     /* virtual base functions */
     void drawData(const QVector<QVector<int>>& data) override;
     QPixmap getPixmap() override;
+
+    /* non-vitrual functions */
+    void setDiagramTitle(const QString& title);
 private:
     QCPColorScale* colorScale = nullptr;
     QCPColorMap* colorMap = nullptr;

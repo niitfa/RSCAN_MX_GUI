@@ -23,13 +23,24 @@ void RMATRIXEmul::update()
         /* emulate receiving data with 50 ms period */
         this->stopwatch->restart();
 
+
         // метод receiver->getData() у ресивера пакетов
         this->updateData();
-        this->RDevice::getWidget()->drawData(this->vecData);
+
+
+        if(this->RDevice::getWidget() && this->streamEnabled)
+        {
+            this->RDevice::getWidget()->drawData(this->vecData);
+        }
+
         this->saveCapture();
-        this->getExternalFrameList()->changeStreamFrame(
-                    this->RDevice::getWidget()->getPixmap()
-                    );
+
+        if(this->getExternalFrameList())
+        {
+            this->getExternalFrameList()->changeStreamFrame(
+                        this->RDevice::getWidget()->getPixmap()
+                        );
+        }
     }
 }
 
@@ -47,6 +58,34 @@ bool RMATRIXEmul::checkConnected()
 {
     QThread::msleep(500);
     return this->connected;
+}
+
+void RMATRIXEmul::drawFrame(int index)
+{
+    FrameList* frameList = this->getExternalFrameList();
+    if(frameList)
+    {
+        FrameWidget* frame = frameList->getFrame(index);
+        if(frame)
+        {
+            if(frameList->checkStreamable(frame))
+            {
+                this->streamEnabled = true;
+            }
+            else
+            {
+                this->streamEnabled = false;
+                this->RDevice::getWidget()->drawData(frameList->getFrame(index)->getData());
+            }
+
+            // print frame title on diagram
+            RWidgetMatrix* widget = static_cast<RWidgetMatrix*>(this->RDevice::getWidget());
+            if(widget)
+            {
+                widget->setDiagramTitle(frame->getTitle());
+            }
+        }
+    }
 }
 
 void RMATRIXEmul::setExternalFrameList(FrameList * frameList)
@@ -108,7 +147,7 @@ void RMATRIXEmul::saveCapture()
         FrameList* frameList = this->getExternalFrameList();
         if(frameList)
         {
-            frameList->addFrame(getWidget()->getPixmap());
+            frameList->addFrame(getWidget()->getPixmap(), this->vecData);
         }
         // сохранить данные фрейма с индексом
 

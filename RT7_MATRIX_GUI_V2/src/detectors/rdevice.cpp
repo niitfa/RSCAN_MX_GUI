@@ -1,4 +1,5 @@
 #include "rdevice.h"
+#include <iostream>
 
 RDevice::RDevice()
 {}
@@ -36,6 +37,11 @@ void RDevice::startCapture()
 void RDevice::stopCapture()
 {
     this->isCaptureEnabled = false;
+}
+
+void RDevice::drawFrame(int index)
+{
+    Q_UNUSED(index);
 }
 
 FrameList* RDevice::getExternalFrameList()

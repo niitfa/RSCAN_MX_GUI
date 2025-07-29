@@ -7,6 +7,7 @@
 #include <QColor>
 #include <QPixmap>
 #include <QString>
+#include <QVector>
 
 namespace Ui {
 class FrameWidget;
@@ -23,19 +24,25 @@ public:
     void setPixmap(const QPixmap& pixmap);
     void setTime(const QTime& time);
     void setTitle (const QString& title);
+    void setData(const QVector<QVector<int>>& data);
 
+    const QVector<QVector<int>>& getData() const;
+    QString getTitle();
+    QString getTimeString();
 private:
     Ui::FrameWidget *ui;
+
+    QVector<QVector<int>> data;
 
     QPixmap* pixmap = nullptr;
     QTime* time = nullptr;
     int num = 0;
 
+    QString title;
     QColor numTextColor{0, 0, 0};
     QColor timeTextColor{100, 100, 100};
 
 private:
-    QString getTimeString();
 };
 
 #endif // FRAMEWIDGET_H

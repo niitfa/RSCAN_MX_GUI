@@ -114,6 +114,7 @@ void MainWindow::setDevice(RDevice* rd)
         this->rdevice = rd;
         this->rdevice->setExternalFrameList(this->frameList);
         this->addNewRWidget();
+        this->rdevice->drawFrame(0);
         this->restartTimer();
     }
 }
@@ -134,6 +135,10 @@ void MainWindow::on_label_clickableSum_clicked()
     ui->label_clickableSum->setFont(font);
 
     // logic
+    if(this->frameList)
+    {
+        this->frameList->addSum();
+    }
     // sum frames
 }
 
@@ -148,11 +153,11 @@ void MainWindow::on_label_clickableSum_released()
 
 void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
 {
-    Q_UNUSED(item);
-
-    ui->listWidget_frames->currentIndex();
-
-
+    int index = ui->listWidget_frames->row(item);
+    if(this->rdevice)
+    {
+        this->rdevice->drawFrame(index);
+    }
 }
 
 
