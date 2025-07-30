@@ -30,19 +30,14 @@ void FrameList::addSum()
     {
         this->sumFrame = new FrameWidget();
 
-        QVector<QVector<int>> sumData;
-        this->getDataSum(sumData);
-
         this->sumFrame->setTitle("Сумма снимков");
         this->sumFrame->setTime(QTime::currentTime());
-        this->sumFrame->setPixmap(QPixmap());
-        this->sumFrame->setData(sumData);
+        this->sumFrame->setData(this->getDataSum());
 
         QListWidgetItem* sumItem = new QListWidgetItem();
         sumItem->setSizeHint(this->sumFrame->sizeHint());
         this->listWidget->addItem(sumItem);
         this->listWidget->setItemWidget(sumItem, this->sumFrame);
-
         this->vecFrames.push_back(sumFrame);
         this->vecItems.push_back(sumItem);
     }
@@ -94,8 +89,7 @@ bool FrameList::checkStreamable(FrameWidget* frameWidget)
 
 void FrameList::addNamedFrame(const QPixmap &pixmap,
                               const QString& name,
-                              const QVector<QVector<int>>& data
-        )
+                              const QVector<QVector<int>>& data)
 {
     FrameWidget* newFrame = new FrameWidget;
     newFrame->setTitle(name);
@@ -127,24 +121,16 @@ void FrameList::addStreamWidget()
     }
 }
 
-void FrameList::getDataSum(QVector<QVector<int> > &data)
+QVector<QVector<int>> FrameList::getDataSum()
 {
-    // clear vector
-    for(auto str : data)
-    {
-        str.clear();
-    }
-    data.clear();
-
-    // fill vector with zeros
-
+    QVector<QVector<int>> vecSum;
 
     // calculate [i,j] values
     if(!this->vecFrames.empty())
     {
         const QVector<QVector<int>> & dataInstance = this->vecFrames[0]->getData();
-        int i_max = dataInstance.size();
-        int j_max = 0;
+        int i_max = dataInstance.size(); // strings (sub-vectors)
+        int j_max = 0; // vectors size
         if(i_max > 0)
         {
             j_max = dataInstance[0].size();
@@ -152,11 +138,26 @@ void FrameList::getDataSum(QVector<QVector<int> > &data)
 
         for(int i = 0; i < i_max; i++)
         {
+            QVector<int> subvecSum;
             for (int j = 0; j < j_max; j++)
             {
-
+                subvecSum.push_back(this->getAverageValue(i, j));
             }
+            vecSum.push_back(subvecSum);
         }
 
     }
+    return vecSum;
+}
+
+int FrameList::getAverageValue(int str, int col)
+{
+    double average = 0;
+    for (auto frame : this->vecFrames)
+    {
+        average += static_cast<double>(frame->getData()[str][col]) / this->vecFrames.size();
+    }
+
+
+    return static_cast<int>(average);
 }

@@ -134,12 +134,19 @@ void MainWindow::on_label_clickableSum_clicked()
     font.setWeight(QFont::Weight::Light);
     ui->label_clickableSum->setFont(font);
 
-    // logic
-    if(this->frameList)
+    if(this->rdevice)
     {
-        this->frameList->addSum();
+        FrameList* f = this->rdevice->getExternalFrameList();
+        if(f)
+        {
+            f->addSum();
+            int lastElementIndex = ui->listWidget_frames->count() - 1;
+            this->rdevice->drawFrame(lastElementIndex);
+            f->getFrame(lastElementIndex)->setPixmap(
+                        this->rdevice->getWidget()->getPixmap()
+                        );
+        }
     }
-    // sum frames
 }
 
 void MainWindow::on_label_clickableSum_released()
@@ -209,6 +216,7 @@ void MainWindow::addNewRWidget()
 {
     if(this->rdevice->getWidget())
     {
+        this->rdevice->getWidget()->setBackgroundColor(palette().color(QPalette::Background));
         ui->horizontalLayoutDiagram->addWidget(this->rdevice->getWidget());
     }
 }

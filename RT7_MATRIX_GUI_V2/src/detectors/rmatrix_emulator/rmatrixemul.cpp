@@ -2,6 +2,7 @@
 #include <QThread>
 #include <QObject>
 #include <iostream>
+#include <QtMath>
 
 RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
@@ -100,7 +101,9 @@ void RMATRIXEmul::setExternalFrameList(FrameList * frameList)
 void RMATRIXEmul::displayWidget()
 {
     RWidgetMatrix* widget = new RWidgetMatrix(
-                nullptr, QSize(this->matrixSize, this->matrixSize)
+                nullptr,
+                QSize(this->matrixSize, this->matrixSize),
+                QCPRange(0, qPow(2, 24))
                 );
     this->RDevice::setWidget(widget);
 }
@@ -127,15 +130,22 @@ void RMATRIXEmul::updateData()
         for(int j = 0; j < this->matrixSize; j++)
         {
             double f = 0.3;
-            double x = static_cast<double>(i)
-                    - static_cast<double>(this->matrixSize) / 2;
-            double y =  static_cast<double>(j)
-                    - static_cast<double>(this->matrixSize) / 2;
+            double x0 = static_cast<double>(this->matrixSize) / 2;
+            double y0 = static_cast<double>(this->matrixSize) / 2;
+            double x = static_cast<double>(i) - x0;
+            double y =  static_cast<double>(j) - y0;
 
-            double r = 3 * qSqrt(x*x + y*y) + 1e-2;
-            double z = 2*x*((qCos((r + 2) * f - this->t))/r - qSin(((r + 2) * f - this->t))/r);
-            int val = z * 1000000;
-            this->vecData[i][j] = val;
+            double max = qPow(2, 24);
+            double x_mean_range = 10;
+            double y_mean_range = 10;
+            double x_mean = x_mean_range * qCos(t);
+            double y_mean = y_mean_range * qSin(t);
+            double sigma = 3;
+
+            //double r = qSqrt(x*x + y*y);
+            double r = qSqrt((x - x_mean)*(x - x_mean) + (y - y_mean)*(y - y_mean));
+            double z = max * (qExp(-(qPow(r/sigma, 2)/2))) ;
+            this->vecData[i][j] = static_cast<int>(z);
         }
     }
 }

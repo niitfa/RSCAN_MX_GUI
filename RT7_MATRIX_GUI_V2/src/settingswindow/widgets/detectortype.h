@@ -17,7 +17,6 @@ public:
     void applySettings();
     void show();
 
-
 private:
     Ui::DetectorType *ui;
 

@@ -19,6 +19,7 @@ public:
     /* as pure virtual */
     virtual void drawData(const QVector<QVector<int>> & data) = 0;
     virtual QPixmap getPixmap() = 0;
+    virtual void setBackgroundColor(QColor);
 
 private:
     Ui::RWidget *ui;

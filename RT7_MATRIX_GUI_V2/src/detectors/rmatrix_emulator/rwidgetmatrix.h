@@ -16,12 +16,15 @@ class RWidgetMatrix : public RWidget
     Q_OBJECT
 
 public:
-    explicit RWidgetMatrix(QWidget *parent = nullptr, QSize size = QSize(1, 1));
+    explicit RWidgetMatrix(QWidget *parent = nullptr,
+                           QSize size = QSize(1, 1),
+                           QCPRange inputRange = QCPRange(0, 1000000));
     ~RWidgetMatrix() override;
 
     /* virtual base functions */
     void drawData(const QVector<QVector<int>>& data) override;
     QPixmap getPixmap() override;
+    void setBackgroundColor(QColor) override;
 
     /* non-vitrual functions */
     void setDiagramTitle(const QString& title);
@@ -29,6 +32,10 @@ private:
     QCPColorScale* colorScale = nullptr;
     QCPColorMap* colorMap = nullptr;
     QCPMarginGroup* marginGroup = nullptr;
+
+    QCPRange displayRange{0, 100};
+    QCPRange inputRange;
+
 
     Ui::RWidgetMatrix *ui;
     int xsize = 1;
@@ -46,6 +53,7 @@ private slots:
 private:
     void initPlot();
     void setSize(QSize);
+    double norm(int input);
 };
 
 #endif // RWIDGETMATRIX_H

@@ -12,3 +12,9 @@ RWidget::~RWidget()
 {
     delete ui;
 }
+
+void RWidget::setBackgroundColor(QColor)
+{
+}
+
+

@@ -35,7 +35,8 @@ private:
                        const QString& name,
                        const QVector<QVector<int>>& data = QVector<QVector<int>>());
     void addStreamWidget();
-    void getDataSum(QVector<QVector<int>>& data);
+    QVector<QVector<int>> getDataSum();
+    int getAverageValue(int str, int col);
 };
 
 #endif // FRAMELIST_H
