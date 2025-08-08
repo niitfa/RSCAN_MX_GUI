@@ -1,11 +1,43 @@
 #ifndef RSCANMXDEV2_H
 #define RSCANMXDEV2_H
 
+#include "rdevice.h"
+#include <QTime>
+#include "rwidgetmatrix.h"
+#include "rscanmxdev2receiver.h"
 
-class RSCANMXDev2
+class RSCANMXDev2 : public RDevice
 {
 public:
     RSCANMXDev2();
+    ~RSCANMXDev2() override;
+
+    void update() override;
+    void connect() override;
+    void disconnect() override;
+    bool checkConnected() override;
+    void drawFrame(int index) override;
+    void setExternalFrameList(FrameList*) override;
+
+    void setIP(std::string ip);
+    void setPort(uint16_t port);
+private:
+    bool connected = false;
+    const int matrixSize = 4;
+
+    QVector<QVector<int>> vecData;
+    bool streamEnabled = true;
+
+    RSCANMXDev2Receiver* receiver = new RSCANMXDev2Receiver();
+    uint32_t msgID = 0;
+
+    std::string ip;
+    uint16_t port;
+private:
+    void displayWidget();
+    void initData();
+    void saveCapture();
+    void updateData();
 };
 
 #endif // RSCANMXDEV2_H

@@ -13,12 +13,14 @@ public:
     static RDevice* createSelectedDevice();
     static RDevice* createFakeDevice();
 
-    const QString RMATRIX_Emulator = "RSCAN MQA (эмулятор)";
+    const QString RSCAN_MX_Emulator = "RSCAN MX (эмулятор)";
+    const QString RSCAN_MX_Dev_V2 = "RSCAN MX Dev V2";
     const QString RMIC = "RMIC";
 
 private:
     QStringList detList = {
-        RMATRIX_Emulator,
+        RSCAN_MX_Emulator,
+        RSCAN_MX_Dev_V2,
         RMIC
         /* add new name here */
     };

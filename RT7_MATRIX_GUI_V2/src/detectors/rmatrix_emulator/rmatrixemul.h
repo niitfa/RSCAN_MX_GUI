@@ -5,13 +5,6 @@
 #include <QTime>
 #include "rwidgetmatrix.h"
 
-/*
- * to do:
- * 2) нормировка цветовой шкалы и поступающих данных
- * 4) отображение снимка/трансляции на главном виджете при клике
- * 5) сложение снимков
- */
-
 class RMATRIXEmul : public RDevice
 {
 public:

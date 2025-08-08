@@ -9,17 +9,13 @@
 class MessageReceiver
 {
 	/* Message var */
-	static const int kMessageSize = 5120;
     static const int kBufferSize = 1;
-	char message[kMessageSize];
-
-	static const int kBytePos_MessageID = 0;
-	static const int kBytePos_MatrixOffset = 64;
+	char* message = nullptr;
+	int messageSize = 1;
 
 	/* Server var */
 	std::string ip;
     uint16_t port;
-    struct timeval timeout;
     bool connected = 0;
 
 	/* Thread var */
@@ -30,20 +26,18 @@ class MessageReceiver
 
     double frequency = 0;
 public:
-    MessageReceiver();
-    ~MessageReceiver();
-    int Connect(std::string ip, uint16_t port);
-	int Disconnect();
+    MessageReceiver(int size);
+    virtual ~MessageReceiver();
 
-	int GetMessageID();
-	int GetDetectorValue(int line, int detector);
-    double GetFrequency();
-    bool IsConnected();
+    int conn(std::string ip, uint16_t port);
+	int disconn();
+	
+    double getFrequency();
+    bool isConnected();
+protected:
+	void copyData(char* dest, int addr, int size);
 private:
-    int CreateSocket();
-    int ConnectToSocket(int fd, const struct sockaddr* addr, int len);
-private:
-	void ThreadHandler();
+	void threadHandler();
 };
 
 
