@@ -5,10 +5,7 @@
 
 /*
 to do:
-1) fix connect button slot and app crash
 2) fix matrix size = 4 bug
-3) debug update()
-4) must get correctly current id from RSCANMXDev2
 */
 
 class RSCANMXDev2Receiver : public MessageReceiver

@@ -154,15 +154,10 @@ void RSCANMXDev2::updateData()
     for(int i = 0; i < detNumMax; i++)
     {
         int val = this->receiver->getDetectorValue(lineNum, i);
-
         int x = i % this->kMatrixSize;
         int y = i / this->kMatrixSize;
         this->vecData[x][y] = val;
-        //std::cout << "val " << x << ":" << y << " - " << val << std::endl;
     }
-
-
-
 }
 
 

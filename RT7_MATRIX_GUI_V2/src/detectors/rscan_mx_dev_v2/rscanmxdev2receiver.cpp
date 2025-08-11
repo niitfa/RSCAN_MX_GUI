@@ -15,7 +15,7 @@ uint32_t RSCANMXDev2Receiver::getMessageID()
 uint16_t RSCANMXDev2Receiver::getDetectorValue(int line, int detector)
 {
     uint16_t res = 0;
-    int addr = this->kByteDetectorOffset + line * this->kLineLength + detector;
+    int addr = this->kByteDetectorOffset + (line * this->kLineLength + detector) * this->kADCResolutionBytes;
     MessageReceiver::copyData(reinterpret_cast<char*>(&res), addr, this->kADCResolutionBytes);
     return res;
 }
