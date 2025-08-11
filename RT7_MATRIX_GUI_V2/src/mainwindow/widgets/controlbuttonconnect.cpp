@@ -25,7 +25,14 @@ void ControlButtonConnect::clicked()
     }
     else
     {
+        /* disconnect previous */
+        window->getDevice()->disconnect();
+
+        /* draw error LED */
         window->getStatusLED()->drawError();
+
+        /* Set fake */
+        window->setDevice(DetectorNames::createFakeDevice());
     }
 }
 

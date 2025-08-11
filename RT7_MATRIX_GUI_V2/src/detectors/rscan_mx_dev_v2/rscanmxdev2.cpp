@@ -21,7 +21,6 @@ void RSCANMXDev2::update()
     if(this->receiver)
     {
         uint32_t currentID = this->receiver->getMessageID();
-        //std::cout << "currentID: " << currentID << std::endl;
         if(currentID > this->msgID)
         {
             this->msgID = currentID;
@@ -53,6 +52,15 @@ void RSCANMXDev2::disconnect()
 
 bool RSCANMXDev2::checkConnected()
 {
+    int timeout_ms = 500;
+    int check_period_ms = 50;
+    while(timeout_ms > 0)
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(check_period_ms));
+        timeout_ms -= check_period_ms;
+        if(receiver->isConnected())
+            break;
+    }
     return receiver->isConnected();
 }
 
@@ -107,18 +115,18 @@ void RSCANMXDev2::displayWidget()
 {
     RWidgetMatrix* widget = new RWidgetMatrix(
                 nullptr,
-                QSize(this->matrixSize, this->matrixSize),
-                QCPRange(0, qPow(2, 24))
+                QSize(this->kMatrixSize, this->kMatrixSize),
+                QCPRange(0, qPow(2, this->kResolution))
                 );
     this->RDevice::setWidget(widget);
 }
 
 void RSCANMXDev2::initData()
 {
-    for(int i = 0; i < this->matrixSize;  i++)
+    for(int i = 0; i < this->kMatrixSize;  i++)
     {
         QVector<int> vec;
-        for(int j = 0; j < this->matrixSize; j++)
+        for(int j = 0; j < this->kMatrixSize; j++)
         {
            vec.push_back(0);
         }
@@ -140,7 +148,21 @@ void RSCANMXDev2::saveCapture()
 
 void RSCANMXDev2::updateData()
 {
-    
+    int lineNum = 0;
+    int detNumMax = 16;
+
+    for(int i = 0; i < detNumMax; i++)
+    {
+        int val = this->receiver->getDetectorValue(lineNum, i);
+
+        int x = i % this->kMatrixSize;
+        int y = i / this->kMatrixSize;
+        this->vecData[x][y] = val;
+        //std::cout << "val " << x << ":" << y << " - " << val << std::endl;
+    }
+
+
+
 }
 
 

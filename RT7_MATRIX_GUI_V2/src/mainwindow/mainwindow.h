@@ -11,18 +11,6 @@
 #include "rdevice.h"
 #include "rwidget.h"
 
-/*
- * 1) метод отображения стрима
- * 2) метод отображения статической картики (должны сохраняться данные снимка - где?)
- * 3) метод сложения снимков
- * 4) нормировака шкалы
- *
- * Не обязательно
- * 1) отображение значения на диаграмме только
- * в пределах диаграммы
- * 2) фон диаграммы должен сливаться с фоном приложения
- */
-
 namespace Ui {
 class MainWindow;
 }
@@ -33,7 +21,7 @@ class MainWindow : public QMainWindow
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    ~MainWindow() override;
 
     /* User getters */
     StatusLED* getStatusLED();
@@ -59,7 +47,6 @@ private slots:
 
 private:
     QTimer* timer = new QTimer();
-
     Ui::MainWindow *ui;
     StatusLED* statusLED = nullptr;
     ControlButton* connectButton = nullptr;
@@ -67,10 +54,10 @@ private:
     ControlButton* settingsButton = nullptr;
     FrameList* frameList = nullptr;
     SettingsWindow* settingsWindow = new SettingsWindow(this);
-
     RDevice* rdevice = nullptr;
 
 private:
+    void closeEvent(QCloseEvent*) override;
     void restartTimer();
     void removeOldRWidget();
     void addNewRWidget();

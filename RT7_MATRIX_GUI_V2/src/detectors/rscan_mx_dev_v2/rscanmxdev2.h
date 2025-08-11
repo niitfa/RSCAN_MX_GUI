@@ -23,7 +23,8 @@ public:
     void setPort(uint16_t port);
 private:
     bool connected = false;
-    const int matrixSize = 4;
+    const int kMatrixSize = 4;
+    const int kResolution = 16;
 
     QVector<QVector<int>> vecData;
     bool streamEnabled = true;

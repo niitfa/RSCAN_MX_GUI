@@ -1,11 +1,12 @@
 #include "rscanmxdev2receiver.h"
+#include <iostream>
 
 RSCANMXDev2Receiver::RSCANMXDev2Receiver() : MessageReceiver { kMessageSize }
 {}
 
 uint32_t RSCANMXDev2Receiver::getMessageID()
 {
-    int res = 0;
+    uint32_t res = 0;
     int addr = this->kByteMessageID;
     MessageReceiver::copyData(reinterpret_cast<char*>(&res), addr, sizeof(res));
     return res;

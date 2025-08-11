@@ -23,10 +23,7 @@
 #include <thread>
 #include <iostream>
 
-#include <signal.h>
-
-
-MessageReceiver::MessageReceiver(int size)// : ip {ip}, port {port}
+MessageReceiver::MessageReceiver(int size)
 {
 	this->messageSize = std::max(1, size);
 	this->message = new char[this->messageSize];
@@ -65,7 +62,7 @@ int MessageReceiver::disconn()
 
 void MessageReceiver::copyData(char* dest, int addr, int size)
 {
-	if( size > 0 && addr > 0 && (addr + size) < this->messageSize )
+	if( size > 0 && addr >= 0 && (addr + size) < this->messageSize )
 	{	
 		memcpy(dest, this->message + addr, size);
 	}
@@ -122,8 +119,8 @@ void MessageReceiver::threadHandler()
 			{
 				end = std::chrono::system_clock::now();
                 std::chrono::duration<double> elapsed_seconds = end - start;
-                std::cout << "receiving period(ms) : " << elapsed_seconds.count() * 1000
-                    << "\trecv: " << recv_size << std::endl;
+                //std::cout << "receiving period(ms) : " << elapsed_seconds.count() * 1000
+                //    << "\trecv: " << recv_size << std::endl;
 				start = std::chrono::system_clock::now();
 
 				this->mtx.lock();
@@ -133,6 +130,10 @@ void MessageReceiver::threadHandler()
 				{
 					this->message[i] = message_vec.at(i);
 				}
+
+                //int id = *reinterpret_cast<int32_t*>(message + 0);
+                //std::cout << "id: " << id << std::endl;
+
 				this->mtx.unlock();
 
 				memset(buff, 0, kBufferSize);

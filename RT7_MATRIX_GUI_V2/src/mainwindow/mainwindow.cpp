@@ -6,6 +6,7 @@
 #include <QFont>
 #include "framewidget.h"
 #include "controlbuttonstate.h"
+#include "detectornames.h"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -26,6 +27,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->label_clickableSum->setFont(font);
 
     int buttonSize = 30;
+
     /* Init user widgets */
     this->statusLED = new StatusLED(ui->radioButton_status, ui->label_status);
     this->statusLED->drawNoData();
@@ -104,7 +106,8 @@ void MainWindow::setDevice(RDevice* rd)
     }
 
     if(this->rdevice)
-    {       
+    {
+        ui->listWidget_frames->clear();
         this->removeOldRWidget();
         delete this->rdevice;
     }
@@ -167,7 +170,6 @@ void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
     }
 }
 
-
 void MainWindow::on_pushButton_connect_clicked()
 {
     if(this->connectButton)
@@ -192,8 +194,18 @@ void MainWindow::on_pushButton_settings_clicked()
     }
 }
 
-
 // private
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    QMainWindow::closeEvent(event);
+
+    /* Safe disconnect */
+    if(this->rdevice)
+    {
+        this->rdevice->disconnect();
+    }
+}
+
 void MainWindow::restartTimer()
 {
     if(this->timer)
