@@ -4,7 +4,6 @@
 
 void ControlButtonStartCapture::clicked()
 {
-    QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
 
     /* logic */

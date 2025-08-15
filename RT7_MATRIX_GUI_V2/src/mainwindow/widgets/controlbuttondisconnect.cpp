@@ -17,11 +17,8 @@ void ControlButtonDisconnect::clicked()
     }
     window->setDevice(DetectorNames::createFakeDevice());
 
-    /* Hide launch button */
-    QSizePolicy policy;
-    policy.setRetainSizeWhenHidden(true);
-    window->getLaunchButton()->getButton()->setSizePolicy(policy);
     window->getLaunchButton()->hide();
+    window->getSaveToFileButton()->hide();
 
     /* Draw "no data" LED state */
     window->getStatusLED()->drawNoData();

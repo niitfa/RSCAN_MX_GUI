@@ -27,6 +27,7 @@ public:
     StatusLED* getStatusLED();
     ControlButton* getConnectButton();
     ControlButton* getLaunchButton();
+    ControlButton* getSaveToFileButton();
     SettingsWindow* getSettingsWindow();
     RDevice* getDevice();
     FrameList* getFrameList();
@@ -45,6 +46,8 @@ private slots:
     void on_pushButton_launch_clicked();
     void on_pushButton_settings_clicked();
 
+    void on_pushButton_save_clicked();
+
 private:
     QTimer* timer = new QTimer();
     Ui::MainWindow *ui;
@@ -52,6 +55,7 @@ private:
     ControlButton* connectButton = nullptr;
     ControlButton* launchButton = nullptr;
     ControlButton* settingsButton = nullptr;
+    ControlButton* saveToFileButton = nullptr;
     FrameList* frameList = nullptr;
     SettingsWindow* settingsWindow = new SettingsWindow(this);
     RDevice* rdevice = nullptr;

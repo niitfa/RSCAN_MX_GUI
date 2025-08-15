@@ -21,6 +21,7 @@ public:
     virtual bool checkConnected() = 0;
     virtual void update() = 0;
     virtual void drawFrame(int index);
+    virtual bool saveFrameDataToFile(int index, const QString& filename = "");
 
     /* other */
 public:

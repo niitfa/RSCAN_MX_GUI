@@ -16,6 +16,7 @@ public:
     void disconnect() override;
     bool checkConnected() override;
     void drawFrame(int index) override;
+    bool saveFrameDataToFile(int index, const QString& filename = "") override;
 
     void setExternalFrameList(FrameList*) override;
 private:

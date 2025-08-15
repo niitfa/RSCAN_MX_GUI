@@ -45,12 +45,17 @@ MainWindow::MainWindow(QWidget *parent) :
     this->settingsButton->setSize(QSize(buttonSize, buttonSize));
     this->settingsButton->transit(new ControlButtonSettings);
 
+    this->saveToFileButton = new ControlButton(this, ui->pushButton_save);
+    this->saveToFileButton->setSize(QSize(buttonSize, buttonSize));
+    this->saveToFileButton->transit(new ControlButtonSaveToFile);
+    this->saveToFileButton->hide();
+
     this->frameList = new FrameList(ui->listWidget_frames);
 
-    /* set hide launch button without changing layout policy */
     QSizePolicy policy;
     policy.setRetainSizeWhenHidden(true);
     this->launchButton->getButton()->setSizePolicy(policy);
+    this->saveToFileButton->getButton()->setSizePolicy(policy);
 
     QObject::connect(timer, SIGNAL(timeout()), this, SLOT(update()));
 }
@@ -81,6 +86,11 @@ ControlButton* MainWindow::getConnectButton()
 ControlButton* MainWindow::getLaunchButton()
 {
     return this->launchButton;
+}
+
+ControlButton* MainWindow::getSaveToFileButton()
+{
+    return this->saveToFileButton;
 }
 
 SettingsWindow* MainWindow::getSettingsWindow()
@@ -164,6 +174,7 @@ void MainWindow::on_label_clickableSum_released()
 void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
 {
     int index = ui->listWidget_frames->row(item);
+    // set item to FramesList / in FramesList check if existing
     if(this->rdevice)
     {
         this->rdevice->drawFrame(index);
@@ -191,6 +202,14 @@ void MainWindow::on_pushButton_settings_clicked()
     if(this->settingsButton)
     {
         this->settingsButton->clicked();
+    }
+}
+
+void MainWindow::on_pushButton_save_clicked()
+{
+    if(this->saveToFileButton)
+    {
+        this->saveToFileButton->clicked();
     }
 }
 

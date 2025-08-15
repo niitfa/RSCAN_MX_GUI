@@ -58,7 +58,7 @@ void FrameWidget::setData(const QVector<QVector<int> > &data)
     this->data = QVector<QVector<int>>(data);
 }
 
-const QVector<QVector<int> > &FrameWidget::getData() const
+const QVector<QVector<int>>& FrameWidget::getData() const
 {
     return this->data;
 }

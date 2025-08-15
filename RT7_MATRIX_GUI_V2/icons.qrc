@@ -4,6 +4,7 @@
         <file>img/button_icon_pause.png</file>
         <file>img/button_icon_connect.png</file>
 		<file>img/button_icon_settings.png</file>
+		<file>img/button_icon_save.png</file>
         <file>img/test_icon.png</file>
     </qresource>
 </RCC>

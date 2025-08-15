@@ -89,6 +89,15 @@ void RMATRIXEmul::drawFrame(int index)
     }
 }
 
+bool RMATRIXEmul::saveFrameDataToFile(int index, const QString& filename)
+{
+    // найти индекс
+    // получить фрейм по индексу
+    // записать данные из фреймя в файл
+    return false;
+}
+
+
 void RMATRIXEmul::setExternalFrameList(FrameList * frameList)
 {
     this->RDevice::setExternalFrameList(frameList);
@@ -140,7 +149,7 @@ void RMATRIXEmul::updateData()
             double y_mean_range = 10;
             double x_mean = x_mean_range * qCos(t);
             double y_mean = y_mean_range * qSin(t);
-            double sigma = 3;
+            double sigma = 6;
 
             //double r = qSqrt(x*x + y*y);
             double r = qSqrt((x - x_mean)*(x - x_mean) + (y - y_mean)*(y - y_mean));

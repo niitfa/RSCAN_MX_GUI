@@ -44,6 +44,13 @@ void RDevice::drawFrame(int index)
     Q_UNUSED(index);
 }
 
+bool RDevice::saveFrameDataToFile(int index, const QString& filename)
+{
+    Q_UNUSED(filename);
+    Q_UNUSED(index);
+    return false;
+}
+
 FrameList* RDevice::getExternalFrameList()
 {
     return this->frameList;

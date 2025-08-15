@@ -4,10 +4,7 @@
 
 void ControlButtonSettings::clicked()
 {
-    //QPushButton* button = this->getContext()->getButton();
     MainWindow* window = this->getContext()->getWindow();
-
-    /* logic */
     window->getSettingsWindow()->show();
 }
 

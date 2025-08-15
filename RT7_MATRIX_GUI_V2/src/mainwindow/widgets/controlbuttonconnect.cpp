@@ -17,6 +17,9 @@ void ControlButtonConnect::clicked()
         window->getLaunchButton()->transit(new ControlButtonStartCapture);
         window->getLaunchButton()->show();
 
+        window->getSaveToFileButton()->transit(new ControlButtonSaveToFile);
+        window->getSaveToFileButton()->show();
+
         /* Draw "ready" LED state */
         window->getStatusLED()->drawReady();
 
