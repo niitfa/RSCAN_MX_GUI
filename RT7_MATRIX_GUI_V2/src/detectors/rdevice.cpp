@@ -41,13 +41,12 @@ void RDevice::stopCapture()
 
 void RDevice::drawFrame(int index)
 {
-    Q_UNUSED(index);
+    this->lastDrawnFrameIndex = index;
 }
 
-bool RDevice::saveFrameDataToFile(int index, const QString& filename)
+bool RDevice::saveLastFrameDataToFile(const QString& filename)
 {
     Q_UNUSED(filename);
-    Q_UNUSED(index);
     return false;
 }
 
@@ -68,4 +67,9 @@ void RDevice::setWidget(RWidget* rwidget)
 bool RDevice::captureEnabled()
 {
     return this->isCaptureEnabled;
+}
+
+int RDevice::getLastDrawnFrameIndex()
+{
+    return this->lastDrawnFrameIndex;
 }

@@ -9,7 +9,7 @@ void ControlButtonSaveToFile::clicked()
     if(window && window->getDevice())
     {
         // get index or FrameWidget pointer
-        // window->getDevice()->saveFrameToFile();
+        window->getDevice()->saveLastFrameDataToFile();
     }
 }
 

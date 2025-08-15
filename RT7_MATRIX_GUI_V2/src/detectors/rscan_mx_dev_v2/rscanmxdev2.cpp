@@ -66,6 +66,7 @@ bool RSCANMXDev2::checkConnected()
 
 void RSCANMXDev2::drawFrame(int index)
 {
+    this->RDevice::drawFrame(index);
     FrameList* frameList = this->getExternalFrameList();
     if(frameList)
     {

@@ -16,12 +16,10 @@ public:
     void disconnect() override;
     bool checkConnected() override;
     void drawFrame(int index) override;
-    bool saveFrameDataToFile(int index, const QString& filename = "") override;
-
+    bool saveLastFrameDataToFile(const QString& filename = "") override;
     void setExternalFrameList(FrameList*) override;
 private:
     bool connected = false;
-    // tcp connecton handler (in real device)
     int cnt = 0;
     QTime* stopwatch = new QTime();
     const int updateDataPeriod_msec = 50;

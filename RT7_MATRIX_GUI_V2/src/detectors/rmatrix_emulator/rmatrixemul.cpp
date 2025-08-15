@@ -63,6 +63,7 @@ bool RMATRIXEmul::checkConnected()
 
 void RMATRIXEmul::drawFrame(int index)
 {
+    this->RDevice::drawFrame(index);
     FrameList* frameList = this->getExternalFrameList();
     if(frameList)
     {
@@ -89,11 +90,24 @@ void RMATRIXEmul::drawFrame(int index)
     }
 }
 
-bool RMATRIXEmul::saveFrameDataToFile(int index, const QString& filename)
+bool RMATRIXEmul::saveLastFrameDataToFile(const QString& filename)
 {
-    // найти индекс
-    // получить фрейм по индексу
-    // записать данные из фреймя в файл
+    std::cout <<"RMATRIXEmul::saveLastFrameDataToFile: "
+              << filename.isEmpty()//this->getLastDrawnFrameIndex()
+              << std::endl;
+
+    if(this->getExternalFrameList())
+    {
+        int index = this->getLastDrawnFrameIndex();
+        FrameWidget* frame = this->getExternalFrameList()->getFrame(index);
+        if(frame)
+        {
+            QString fname = filename;
+            if(filename.isEmpty())
+            {
+            }
+        }
+    }
     return false;
 }
 

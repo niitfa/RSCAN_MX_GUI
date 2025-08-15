@@ -89,3 +89,8 @@ QString FrameWidget::getTimeString()
 
     return QString(hourStr + ":" + minStr + ":" + secStr + "." + msecStr);
 }
+
+QTime *FrameWidget::getTime()
+{
+    return this->time;
+}

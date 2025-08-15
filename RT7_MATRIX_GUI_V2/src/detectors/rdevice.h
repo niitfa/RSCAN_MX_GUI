@@ -21,7 +21,7 @@ public:
     virtual bool checkConnected() = 0;
     virtual void update() = 0;
     virtual void drawFrame(int index);
-    virtual bool saveFrameDataToFile(int index, const QString& filename = "");
+    virtual bool saveLastFrameDataToFile(const QString& filename = "");
 
     /* other */
 public:
@@ -36,11 +36,13 @@ public:
 protected:
     void setWidget(RWidget*);
     bool captureEnabled();
+    int getLastDrawnFrameIndex();
 private:
     bool isCaptureEnabled = false;
     FrameList* frameList = nullptr;
     RWidget* rwidget = nullptr;
     int updatePeriod = 100;
+    int lastDrawnFrameIndex = 0;
 };
 
 #endif // RDEVICE_H

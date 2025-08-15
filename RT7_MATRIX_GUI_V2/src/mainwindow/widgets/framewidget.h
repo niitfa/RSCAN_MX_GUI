@@ -29,6 +29,7 @@ public:
     const QVector<QVector<int>>& getData() const;
     QString getTitle();
     QString getTimeString();
+    QTime* getTime();
 private:
     Ui::FrameWidget *ui;
 
