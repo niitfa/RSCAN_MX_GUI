@@ -16,7 +16,7 @@ public:
     void disconnect() override;
     bool checkConnected() override;
     void drawFrame(int index) override;
-    bool saveLastFrameDataToFile(const QString& filename = "") override;
+    void saveLastFrameDataToFile(QString& answer) override;
     void setExternalFrameList(FrameList*) override;
 private:
     bool connected = false;
@@ -35,6 +35,10 @@ private:
     void initData();
     void updateData();
     void saveCapture();
+    QString createFilename(FrameWidget*);
+    QString qStringFromInt(int num, int numMinimumLength = 0);
+    bool writeFrameDataToFile(FrameWidget* frame, QFile* file);
+    QString getFilePath();
 };
 
 #endif // RMATRIXEMUL_H

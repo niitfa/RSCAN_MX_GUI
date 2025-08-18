@@ -108,6 +108,11 @@ FrameList* MainWindow::getFrameList()
     return this->frameList;
 }
 
+QStatusBar *MainWindow::getStatusBar()
+{
+    return ui->statusBar;
+}
+
 void MainWindow::setDevice(RDevice* rd)
 {
     if(this->timer)
@@ -174,11 +179,11 @@ void MainWindow::on_label_clickableSum_released()
 void MainWindow::on_listWidget_frames_itemClicked(QListWidgetItem *item)
 {
     int index = ui->listWidget_frames->row(item);
-    // set item to FramesList / in FramesList check if existing
     if(this->rdevice)
     {
         this->rdevice->drawFrame(index);
     }
+    ui->statusBar->clearMessage();
 }
 
 void MainWindow::on_pushButton_connect_clicked()
@@ -187,6 +192,7 @@ void MainWindow::on_pushButton_connect_clicked()
     {
         this->connectButton->clicked();
     }
+    ui->statusBar->clearMessage();
 }
 
 void MainWindow::on_pushButton_launch_clicked()
@@ -195,6 +201,7 @@ void MainWindow::on_pushButton_launch_clicked()
     {
         this->launchButton->clicked();
     }
+    ui->statusBar->clearMessage();
 }
 
 void MainWindow::on_pushButton_settings_clicked()

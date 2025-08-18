@@ -1,5 +1,6 @@
 #include "controlbuttonstate.h"
 #include "mainwindow.h"
+#include <QStatusBar>
 #include <QPixmap>
 
 void ControlButtonSaveToFile::clicked()
@@ -9,7 +10,9 @@ void ControlButtonSaveToFile::clicked()
     if(window && window->getDevice())
     {
         // get index or FrameWidget pointer
-        window->getDevice()->saveLastFrameDataToFile();
+        QString answer;
+        window->getDevice()->saveLastFrameDataToFile(answer);
+        window->getStatusBar()->showMessage(answer);
     }
 }
 

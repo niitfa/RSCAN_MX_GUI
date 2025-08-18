@@ -94,3 +94,8 @@ QTime *FrameWidget::getTime()
 {
     return this->time;
 }
+
+QDate *FrameWidget::getDate()
+{
+    return &this->date;
+}

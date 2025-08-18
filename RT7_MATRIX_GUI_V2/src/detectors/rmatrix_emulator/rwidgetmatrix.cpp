@@ -10,6 +10,7 @@ RWidgetMatrix::RWidgetMatrix(QWidget *parent, QSize size, QCPRange inputRange) :
     ui(new Ui::RWidgetMatrix)
 {
     ui->setupUi(this);
+    setMinimumSize(600, 500);
     this->setSize(size);
     this->initPlot();
 }
@@ -97,6 +98,7 @@ void RWidgetMatrix::initPlot()
     this->nx = 2 * this->xsize - 1;
     this->ny = 2 * this->ysize - 1;
 
+    ui->plot->sizePolicy().setHeightForWidth(true);
     ui->plot->setInteractions(QCP::iRangeDrag | QCP::iRangeZoom);
     ui->plot->axisRect()->setupFullAxesBox(true);
     ui->plot->xAxis->setLabel("x");
@@ -153,6 +155,45 @@ double RWidgetMatrix::norm(int input)
     double k = (this->displayRange.upper - this->displayRange.lower)
             / (this->inputRange.upper - this->inputRange.lower);
     return (k * input + b);
+}
+
+void RWidgetMatrix::applyAspectRatio()
+{
+    double m_ratio = 1; // square
+    int w = ui->plot->width();
+    int h = ui->plot->height();
+    double aspect = static_cast<double>(h)/static_cast<double>(w);
+    if(aspect < m_ratio) // parent is too wide
+    {
+        //int target_width = static_cast<int>(static_cast<double>(h)/m_ratio);
+        ////ui->plot->setGeometry(ui->plot->x(), ui->plot->y(), target_width, h);
+        //ui->plot->axisRect()->setMaximumSize(target_width, h);
+        ////ui->plot->setMaximumWidth(target_width);
+        ////ui->plot->setMaximumHeight(h);
+
+        int target_width = static_cast<int>(static_cast<double>(h + colorScale->rect().width()) / m_ratio);
+        ui->plot->setMaximumWidth(target_width);
+       // ui->plot->setMinimumHeight(h);
+    }
+    else // parent is too high
+    {
+        //int target_heigth = static_cast<int>(static_cast<double>(w)*m_ratio);
+        ////ui->plot->setGeometry(ui->plot->x(), ui->plot->y(), w, target_heigth);
+        //ui->plot->axisRect()->setMaximumSize(w, target_heigth);
+        //// ui->plot->setMaximumHeight(target_heigth);
+        //// ui->plot->setMaximumWidth(w);
+        ///
+        int target_heigth = static_cast<int>(static_cast<double>(w - colorScale->rect().width()) * m_ratio);
+        //ui->plot->setMinimumWidth(w);
+        ui->plot->setMaximumHeight(target_heigth);
+    }
+    std::cout << "w: " << ui->plot->width() << "\th: " << ui->plot->height() << std::endl;
+}
+
+void RWidgetMatrix::resizeEvent(QResizeEvent *event)
+{
+    RWidget::resizeEvent(event);
+    //this->applyAspectRatio();
 }
 
 

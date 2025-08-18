@@ -54,6 +54,8 @@ private:
     void initPlot();
     void setSize(QSize);
     double norm(int input);
+    void applyAspectRatio();
+    void resizeEvent(QResizeEvent* event) override;
 };
 
 #endif // RWIDGETMATRIX_H

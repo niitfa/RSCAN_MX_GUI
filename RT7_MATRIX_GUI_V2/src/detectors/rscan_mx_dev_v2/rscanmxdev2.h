@@ -18,6 +18,7 @@ public:
     bool checkConnected() override;
     void drawFrame(int index) override;
     void setExternalFrameList(FrameList*) override;
+    void saveLastFrameDataToFile(QString& answer) override;
 
     void setIP(std::string ip);
     void setPort(uint16_t port);
@@ -39,6 +40,11 @@ private:
     void initData();
     void saveCapture();
     void updateData();
+
+    QString createFilename(FrameWidget*);
+    QString qStringFromInt(int num, int numMinimumLength = 0);
+    bool writeFrameDataToFile(FrameWidget* frame, QFile* file);
+    QString getFilePath();
 };
 
 #endif // RSCANMXDEV2_H

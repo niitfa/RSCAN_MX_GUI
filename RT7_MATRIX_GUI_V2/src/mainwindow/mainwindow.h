@@ -31,6 +31,8 @@ public:
     SettingsWindow* getSettingsWindow();
     RDevice* getDevice();
     FrameList* getFrameList();
+    QStatusBar *getStatusBar();
+
     /* ------------ */
     void setDevice(RDevice*);
 
@@ -45,7 +47,6 @@ private slots:
     void on_pushButton_connect_clicked();
     void on_pushButton_launch_clicked();
     void on_pushButton_settings_clicked();
-
     void on_pushButton_save_clicked();
 
 private:

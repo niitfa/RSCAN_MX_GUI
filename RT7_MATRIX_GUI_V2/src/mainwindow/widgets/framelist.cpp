@@ -58,6 +58,7 @@ void FrameList::clearAll()
 
 void FrameList::changeStreamFrame(const QPixmap &newPixmap, const QString &newName)
 {
+    Q_UNUSED(newName);
     if(this->withStream && this->liveFrame)
     {
         this->liveFrame->setTime(QTime::currentTime());
@@ -157,7 +158,6 @@ int FrameList::getAverageValue(int str, int col)
     {
         average += static_cast<double>(frame->getData()[str][col]) / this->vecFrames.size();
     }
-
 
     return static_cast<int>(average);
 }

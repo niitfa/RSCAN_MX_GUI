@@ -3,6 +3,7 @@
 #include <QObject>
 #include <iostream>
 #include <QtMath>
+#include <QDebug>
 
 RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
@@ -90,25 +91,28 @@ void RMATRIXEmul::drawFrame(int index)
     }
 }
 
-bool RMATRIXEmul::saveLastFrameDataToFile(const QString& filename)
+void RMATRIXEmul::saveLastFrameDataToFile(QString& answer)
 {
-    std::cout <<"RMATRIXEmul::saveLastFrameDataToFile: "
-              << filename.isEmpty()//this->getLastDrawnFrameIndex()
-              << std::endl;
-
     if(this->getExternalFrameList())
     {
         int index = this->getLastDrawnFrameIndex();
         FrameWidget* frame = this->getExternalFrameList()->getFrame(index);
         if(frame)
         {
-            QString fname = filename;
-            if(filename.isEmpty())
+            QString fname = this->createFilename(frame);
+            QString path = this->getFilePath();
+            QFile file (path + fname);
+
+            if(this->writeFrameDataToFile(frame, &file))
             {
+                answer = "Сохранено: " + path + fname;
+            }
+            else
+            {
+                answer = "Ошибка сохранения снимка.";
             }
         }
     }
-    return false;
 }
 
 
@@ -163,7 +167,7 @@ void RMATRIXEmul::updateData()
             double y_mean_range = 10;
             double x_mean = x_mean_range * qCos(t);
             double y_mean = y_mean_range * qSin(t);
-            double sigma = 6;
+            double sigma = 2;
 
             //double r = qSqrt(x*x + y*y);
             double r = qSqrt((x - x_mean)*(x - x_mean) + (y - y_mean)*(y - y_mean));
@@ -182,7 +186,101 @@ void RMATRIXEmul::saveCapture()
         {
             frameList->addFrame(getWidget()->getPixmap(), this->vecData);
         }
-        // сохранить данные фрейма с индексом
-
     }
+}
+
+QString RMATRIXEmul::createFilename(FrameWidget * frame)
+{
+    if(frame)
+    {
+        int year = frame->getDate()->year();
+        int month = frame->getDate()->month();
+        int day = frame->getDate()->day();
+        int hour = frame->getTime()->hour();
+        int minute = frame->getTime()->minute();
+        int second = frame->getTime()->second();
+        int millisecond = frame->getTime()->msec();
+        QString title = frame->getTitle();
+
+        QString str;
+        str += this->qStringFromInt(year, 4);
+        str += "-";
+        str += this->qStringFromInt(month, 2);
+        str += "-";
+        str += this->qStringFromInt(day, 2);
+        str += "-";
+        str += this->qStringFromInt(hour, 2);
+        str += ":";
+        str += this->qStringFromInt(minute, 2);
+        str += ":";
+        str += this->qStringFromInt(second, 2);
+        str += "-";
+        str += this->qStringFromInt(millisecond, 3);
+        str += " (" + title + ")";
+
+        str += ".csv";
+
+        return str;
+    }
+    return QString();
+}
+
+QString RMATRIXEmul::qStringFromInt(int num, int numMinimumLength)
+{
+    if(numMinimumLength)
+    {
+        int numCopy = num;
+        int numLength = 1;
+        while((numCopy /= 10)) { numLength++; }
+        numLength = qMax(numLength, numMinimumLength);
+
+        QString res;
+        int div = static_cast<int>(qPow(10, numLength - 1));
+        for(int i = 0; i < numLength; i++)
+        {
+            int digit = num / div;
+            res += QString::number(digit);
+            num %= div;
+            div /= 10;
+        }
+        return res;
+    }
+    return QString::number(num);
+}
+
+bool RMATRIXEmul::writeFrameDataToFile(FrameWidget *frame, QFile *file)
+{
+    if(!frame->getData().isEmpty())
+    {
+        if(file->open(QIODevice::ReadWrite))
+        {
+            QTextStream stream(file);
+            int i_max = frame->getData().size();
+            int j_max = 0;
+            if(i_max)
+            {
+                j_max = frame->getData().at(0).size();
+            }
+
+            for(int i = 0; i < i_max ; i++)
+            {
+                for(int j = 0; j < j_max; j++)
+                {
+                    stream << frame->getData().at(i).at(j) << ",";
+                }
+                stream << endl;
+            }
+            file->close();
+            return true;
+        }
+    }
+    return false;
+}
+
+QString RMATRIXEmul::getFilePath()
+{
+    QString path = QDir::currentPath();
+    while(!path.endsWith('/')) { path.chop(1); }
+    path += "scans/";
+    return path;
 }

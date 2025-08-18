@@ -1,6 +1,7 @@
 #include "controlbuttonstate.h"
 #include "mainwindow.h"
 #include <QPixmap>
+#include <QStatusBar>
 
 void ControlButtonStartCapture::clicked()
 {

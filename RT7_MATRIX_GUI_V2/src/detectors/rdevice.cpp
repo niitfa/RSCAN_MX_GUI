@@ -44,10 +44,8 @@ void RDevice::drawFrame(int index)
     this->lastDrawnFrameIndex = index;
 }
 
-bool RDevice::saveLastFrameDataToFile(const QString& filename)
+void RDevice::saveLastFrameDataToFile(QString& answer)
 {
-    Q_UNUSED(filename);
-    return false;
 }
 
 FrameList* RDevice::getExternalFrameList()

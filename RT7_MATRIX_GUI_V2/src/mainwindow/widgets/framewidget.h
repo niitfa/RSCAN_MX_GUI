@@ -8,6 +8,8 @@
 #include <QPixmap>
 #include <QString>
 #include <QVector>
+#include <QDate>
+#include <QTime>
 
 namespace Ui {
 class FrameWidget;
@@ -30,6 +32,7 @@ public:
     QString getTitle();
     QString getTimeString();
     QTime* getTime();
+    QDate* getDate();
 private:
     Ui::FrameWidget *ui;
 
@@ -37,6 +40,7 @@ private:
 
     QPixmap* pixmap = nullptr;
     QTime* time = nullptr;
+    QDate date = QDate::currentDate();
     int num = 0;
 
     QString title;
