@@ -4,6 +4,7 @@
 #include <iostream>
 #include <QtMath>
 #include <QDebug>
+#include <QDir>
 
 RMATRIXEmul::RMATRIXEmul() : RDevice()
 {
@@ -102,6 +103,8 @@ void RMATRIXEmul::saveLastFrameDataToFile(QString& answer)
             QString fname = this->createFilename(frame);
             QString path = this->getFilePath();
             QFile file (path + fname);
+
+            if(!QDir(path).exists()) { QDir().mkdir(path); }
 
             if(this->writeFrameDataToFile(frame, &file))
             {
@@ -279,8 +282,5 @@ bool RMATRIXEmul::writeFrameDataToFile(FrameWidget *frame, QFile *file)
 
 QString RMATRIXEmul::getFilePath()
 {
-    QString path = QDir::currentPath();
-    while(!path.endsWith('/')) { path.chop(1); }
-    path += "scans/";
-    return path;
+    return QDir::currentPath() + QString("/scans/");
 }

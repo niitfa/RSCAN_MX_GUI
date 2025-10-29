@@ -114,6 +114,8 @@ void RSCANMXDev2::saveLastFrameDataToFile(QString& answer)
             QString path = this->getFilePath();
             QFile file (path + fname);
 
+            if(!QDir(path).exists()) { QDir().mkdir(path); }
+
             if(this->writeFrameDataToFile(frame, &file))
             {
                 answer = "Сохранено: " + path + fname;
@@ -275,10 +277,7 @@ bool RSCANMXDev2::writeFrameDataToFile(FrameWidget *frame, QFile *file)
 
 QString RSCANMXDev2::getFilePath()
 {
-    QString path = QDir::currentPath();
-    while(!path.endsWith('/')) { path.chop(1); }
-    path += "scans/";
-    return path;
+    return QDir::currentPath() + QString("/scans/");
 }
 
 
