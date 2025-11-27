@@ -1,0 +1,24 @@
+For making portable version:
+
+1) Install required dependencies
+
+apt install libxcb-xinerama0 libxcb-cursor0
+
+2) Install cqtdeployer version
+
+https://github.com/QuasarApp/CQtDeployer/releases/download/v1.5.4.17/CQtDeployer_1.5.4.17_Installer_Linux_x86_64.run
+
+older version cause glibs collisions in Ubuntu 20.04
+
+3) make links for cqtdeployer and qmake
+ln -s /home/kirill/.local/bin/cqtdeployer /usr/bin/
+ln -s /home/kirill/Qt5.12.0/5.12.0/gcc_64/bin/qmake /usr/bin/
+
+4) build executable
+
+5) in folder with exec
+cqtdeployer -bin RT7_MATRIX_GUI_V2
+
+6) DistributionKit folder contains portable version
+
+
