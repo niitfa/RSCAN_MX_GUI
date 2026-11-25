@@ -41,7 +41,9 @@ INCLUDEPATH += \
         src/detectors/rmatrix_emulator \
         src/detectors/rfake \
         src/detectors/rscan_mx_dev_v2 \
+        src/detectors/rscan_mx_dev_v3 \
         src/receiver \
+        src/client \
         src/plot
 
 

@@ -3,6 +3,7 @@
 #include "rmatrixemul.h"
 #include "rfake.h"
 #include "rscanmxdev2.h"
+#include "rscanmxdev3.h"
 
 DetectorNames::DetectorNames()
 {
@@ -31,6 +32,18 @@ RDevice* DetectorNames::createDevice(const QString & name)
         mxDevV2->setPort(port);
         device = mxDevV2;
     }
+    else if (name == DetectorNames::instance().RSCAN_MX_Dev_V3)
+    {
+        RSCANMXDev3* mxDevV3 = new RSCANMXDev3();
+        /* Read settings */
+        std::string ip = Settings::get(Settings::Key::IP, Settings::Section::Detector).toString().toStdString();
+        uint16_t port = static_cast<uint16_t>(Settings::get(Settings::Key::OutputPort, Settings::Section::Detector).toInt());
+        /* Set settings */
+        mxDevV3->setIP(ip);
+        mxDevV3->setPort(port);
+        device = mxDevV3;
+    }
+    
     else
     {
         device = new RMATRIXEmul(); // default device

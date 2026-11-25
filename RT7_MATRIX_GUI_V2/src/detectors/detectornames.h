@@ -15,12 +15,14 @@ public:
 
     const QString RSCAN_MX_Emulator = "RSCAN MX (эмулятор)";
     const QString RSCAN_MX_Dev_V2 = "RSCAN MX Dev V2";
+    const QString RSCAN_MX_Dev_V3 = "RSCAN MX Dev V3";
     const QString RMIC = "RMIC";
 
 private:
     QStringList detList = {
         RSCAN_MX_Emulator,
         RSCAN_MX_Dev_V2,
+        RSCAN_MX_Dev_V3,
         RMIC
         /* add new name here */
     };
