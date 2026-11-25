@@ -27,7 +27,7 @@ class RSCANMX3Client : public TCPClient
     static const int kRxBufferSize = 3426;
     static const int kTxBufferSize = 8;
 
-    static const int kMatrixSingleDataSize = 4;
+    static const int kMatrixSingleDataSize = 2;
     static const int kMatrixSize = 11;
 
     struct ValueAddress

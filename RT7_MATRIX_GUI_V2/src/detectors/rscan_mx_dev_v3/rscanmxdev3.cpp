@@ -50,6 +50,7 @@ void RSCANMXDev3::connect()
     {
         client->setIP(this->ip);
         client->setPort(this->port);
+        client->setVerbose(true);
         client->start();
     }
 }
@@ -65,8 +66,8 @@ void RSCANMXDev3::disconnect()
 
 bool RSCANMXDev3::checkConnected()
 {
-    int timeout_ms = 500;
-    int check_period_ms = 50;
+    int timeout_ms = 3000;
+    int check_period_ms = 500;
     while(timeout_ms > 0)
     {
         std::this_thread::sleep_for(std::chrono::milliseconds(check_period_ms));
