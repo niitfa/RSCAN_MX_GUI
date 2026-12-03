@@ -131,6 +131,7 @@ void TCPClient::handler()
 	while (!is_stop_forced.load())
 	{
 		loop();
+        //std::this_thread::sleep_for(std::chrono::milliseconds(20));
 	}
 	deinit();
 	is_launched.store(false);
@@ -143,6 +144,8 @@ void TCPClient::init()
 
 void TCPClient::loop()
 {
+    ssize_t transmitted = 0;
+    ssize_t received = 0;
 	switch(this->socketState)
 	{
 	case TCPSocketState::Opening:
@@ -173,7 +176,10 @@ void TCPClient::loop()
 		}
 		break;
 	case TCPSocketState::Established:
-        if((this->transmit() == -1) | (this->receive() == -1))
+        transmitted = transmit();
+        received = receive();
+        //if((this->transmit() == -1) | (this->receive() == -1))
+        if((transmitted == -1) | (received == -1))
 		{
 			if (verbose)  
 			{ 
@@ -182,7 +188,7 @@ void TCPClient::loop()
 			this->socketState = TCPSocketState::Closing;
 			connected.store(false);
 		}	
-		else
+        else //if(received == rxBufferSize)
 		{
 			connected.store(true);
 			measureUpdateTime();
@@ -249,12 +255,22 @@ ssize_t TCPClient::transmit()
 ssize_t TCPClient::receive()
 {
 	if(this->rxBuffer)
-	{
-        ssize_t r = read(this->sockfd, this->rxBuffer, this->rxBufferSize);
+    {
+        ssize_t r_total = 0;
+        uint32_t r_remained = this->rxBufferSize;
+        while(r_remained)
+        {
+            ssize_t r = read(this->sockfd, this->rxBuffer + r_total, r_remained);
+            r_remained -= r;
+            r_total += r;
+        }
+
+        //ssize_t r_total = read(this->sockfd, this->rxBuffer,  this->rxBufferSize);
+        //std::cout << "TCPClient::receive(): " << r_total << std::endl;
 		rxMutex.lock();
 		memcpy(this->rxBufferUser, this->rxBuffer, this->rxBufferSize);
 		rxMutex.unlock();
-        return r;
+        return r_total;
 	}
 	return 0;
 }

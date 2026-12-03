@@ -26,6 +26,11 @@ void RSCANMXDev3::update()
         uint32_t currentID = this->client->getMessageID();
         if(currentID > this->msgID)
         {
+            //std::cout << "RSCANMXDev3::update(): " << currentID <<std::endl;
+            if((currentID - this->msgID) > 1)
+            {
+                std::cout << "RSCANMXDev3::update(): skipped " << currentID - msgID - 1 <<std::endl;
+            }
             this->msgID = currentID;
             this->updateData();
             if(this->RDevice::getWidget() && this->streamEnabled)
@@ -205,9 +210,16 @@ void RSCANMXDev3::updateData()
         {
             for(int col_no = 0; col_no < kMatrixSize; col_no++)
             {
-                this->vecData[line_no][col_no] = this->client->getDetectorValue(line_no, col_no);
+                this->vecData[kMatrixSize - 1 - col_no][line_no] =
+                        this->client->getDetectorValue(col_no * kMatrixSize + line_no);
+                //this->vecData[line_no][col_no] = this->client->getDetectorValue(col_no, kMatrixSize - 1 - line_no);
             }
         }
+
+        //int line_no = 10;
+        //int col_no = 10;
+        //this->vecData[col_no][kMatrixSize - 1 - line_no] = 300 * this->client->getDetectorValue(line_no, col_no);
+        //this->vecData[line_no][col_no] = 300 * this->client->getDetectorValue(col_no, kMatrixSize - 1 - line_no);
     }
 }
 

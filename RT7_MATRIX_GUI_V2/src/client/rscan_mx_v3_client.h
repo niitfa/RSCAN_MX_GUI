@@ -39,14 +39,19 @@ class RSCANMX3Client : public TCPClient
     std::vector<ValueAddress> map;
     uint8_t tx[kTxBufferSize];
 
+    uint8_t rx_upd[kRxBufferSize];
+
 public:
     RSCANMX3Client(std::string ip, uint16_t port);
     ~RSCANMX3Client();
     void sendCommand(RSCANMX3CommandCode command, int parameter = 0);
     int  getMessageID();
     uint16_t getVoltage();
-    int getDetectorValue(int line, int column);
+    //int getDetectorValue(int line, int column);
+    int getDetectorValue(int index);
     //int readValue(RSCANMX3ValueCode valueCode);
+private:
+    void msgRecvCb();
 
 };
 
